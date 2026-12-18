@@ -295,10 +295,10 @@ export const SECTIONS: Section[] = [
       },
       {
         id: "ops-zoho-dns-finish",
-        title: "Complete Zoho Mail DNS (MX/SPF/DKIM/DMARC) & name",
-        note: "Rename hello@oddbranch.xyz display name from 'Oddbranch Studio' to 'Oddbranch' and verify all DNS records in NamesLink.",
+        title: "Complete Zoho Mail DNS (MX/SPF/DKIM), 1-inbox aliases & Zoho MCP",
+        note: "All 5 DNS records verified live, single-inbox aliases active (hello@, nathanael@, support@ → Oddbranch / Nathanael Santoso / Oddbranch Support), and Zoho Mail MCP (165 tools) live.",
         priority: "P0",
-        defaultStatus: "in_progress",
+        defaultStatus: "done",
       },
       {
         id: "ops-wise-grey-payouts",

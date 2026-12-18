@@ -9,10 +9,10 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-zoho-dns",
-        title: "Finish Zoho Mail DNS (MX/SPF/DKIM), aliases, Send Mail As & HD avatar",
-        note: "Add Zoho's 5 MX/TXT records in NamesLink until green, skip Setup Groups, add hello@ & support@ as free aliases on nathanael@, set Send Mail As ('Oddbranch', 'Nathanael Santoso', 'Oddbranch Support'), and upload nathanael-avatar-HD-office-bg.jpg.",
+        title: "Finish Zoho Mail DNS (MX/SPF/DKIM), aliases, Send Mail As & Zoho MCP",
+        note: "5/5 DNS records live, 1-inbox aliases configured (Oddbranch <hello@>, Nathanael Santoso <nathanael@>, Oddbranch Support <support@>), and verified receiving Web3Forms mail via Zoho MCP.",
         priority: "P0",
-        defaultStatus: "not_started",
+        defaultStatus: "done",
       },
       {
         id: "todo-web3forms-key",

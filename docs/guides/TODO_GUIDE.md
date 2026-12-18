@@ -18,6 +18,7 @@ Use this guide whenever the founder asks to add, edit, clean up, or reorganize t
 | `todo-web-swarm` | Reviewing AI dev/writing swarms, git commits, visual QA checks | `todo-*` |
 | `todo-tweetcleaner` | Hands-on TweetCleaner CWS uploads, screenshots, payout checks | `todo-*` |
 | `todo-outreach-admin` | Prospect shortlisting, recording Looms, Wise/Grey setup, tax reminders | `todo-*` |
+| `todo-aeo-authority` | Off-site AEO & entity disambiguation (GA4 AI channel, 5 directories, 4 articles, 2 YouTube demos, 28-day probe) | `todo-aeo-*` |
 
 ## Built-In Tasks vs. Browser Custom To-Dos
 - **Built-in tasks** live in `src/lib/todo-data.ts` (version-controlled in Git, always present).

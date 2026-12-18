@@ -11,11 +11,22 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 - Added inline Quick Add & Delete support for personal custom To-Do items with instant localStorage + Vercel Blob sync.
 - Filled `public/brief.md` with Oddbranch's live studio & TweetCleaner command brief and added `[ob.]` brand badge in the header.
 - Added per-segment and per-folder AI agent maintenance guides (`AGENTS.md`, `docs/guides/*`, and local `GUIDE.md` signposts in `src/lib`, `src/components`, `src/app/api`, and `public`).
+- Added completed TweetCleaner milestone `tc-v261-github-aeo-foundation` (v2.6.0 live, v2.6.1 verified 100-lifetime build, first $19.99 Taiwan sale, Gumroad PPP/PayPal/Stripe, GitHub DR-96 Docs Hub) plus missing execution milestones `tc-video-demo-youtube-7lang` and `tc-manual-prospect-outreach` in `src/lib/scope-data.ts`.
+- Added missing unconfirmed TweetCleaner founder To-Dos (`todo-tc-record-demo-video`, `todo-tc-outreach-daily-batch`, `todo-tc-aeo-directories-articles`, `todo-tc-gsc-ar-aeo-baseline`) in `src/lib/todo-data.ts` without duplicating any existing tasks.
+- Added Roadmap milestone `ob-web-offsite-aeo` (Off-site AEO & entity disambiguation for Google AI Overview, ChatGPT & Perplexity) and new Founder To-Do bucket `Oddbranch AEO & Entity` (`todo-aeo-authority`) with 5 non-duplicate execution tasks.
+- Added deduplicated Roadmap items `ops-cloudflare-media-stack` (Commercial Media CLI Unsplash/Pixabay/Openverse + Wrangler + Cloudflare Antigravity plugin) and `ob-web-portfolio-stories-media` (founder project stories, demo videos & Charity-Tree decision).
+- Added deduplicated Founder To-Do items `todo-cf-plugin-signin` (restart agy + sign in to Cloudflare MCP via `/plugin`), `todo-gsc-sitemap-recheck`, and `todo-portfolio-stories`.
 
 ### Changed
 
+- Marked `ob-web-consumer-copy` as completed (`defaultStatus: "done"`) after Phase 1–4 consumer copywriting overhaul, Yogyakarta (GMT+7) sync, on-site AEO Entity Disambiguation, permanent `oddbranch-copywriting` skill, and green `pnpm build`.
+- Marked `ob-web-v10-antislop` and `todo-writing-agent-pass` as completed (`defaultStatus: "done"`) after removing all in-repo `/demos/*` slop, restoring `studio-hero.jpg` + Playtime 60fps & Swara 1080p videos, and verifying live `oddbranch.xyz` HTTP 200.
+- Pivoted `tier1-prototypes` track and `todo-web-swarm` / `todo-aeo-youtube-demos` from in-repo `/demos/*` routes to standalone Cloudflare Pages (`*.pages.dev`), updating `proto-harbour-dental` and `todo-launch-swarm-v11` to track live `marlow-dental.pages.dev` v1 and its v2 upgrade from the 10-site full-page REA dissection.
+- Updated `todo-writing-agent-pass` in place to reflect the remaining founder step: passing the Writing Agent handoff report to Dev Agent and spot-checking live copy after deploy.
+- Synced `tweetcleaner` roadmap track focus to live `v2.6.1` (14 languages, 100 free lifetime + $19.99 Early Bird LTD).
 - Default priority filter now shows `All (P0–P2)` on load with 1-click toggle to `Focus: P0 only`.
 - Preserved exact order of tasks inside each accordion instead of forcing alphabetical re-sorting.
+- Updated existing TweetCleaner & Zoho tasks (`tc-cws-url-draft`, `tc-clean-store-assets`, `tc-manifest-title-submit`, `tc-gumroad-bank-jago`, `tc-seo-compare-push`, `todo-zoho-dns`, `todo-zoho-display-name`, `todo-tc-clean-screenshots`, `todo-tc-publish-cws`, `todo-tc-gumroad-payout`) and `public/brief.md` to reflect v2.6.0 live, v2.6.1 ready (`100` free deletions lifetime), ready screenshots/kits on disk, and Zoho 1-inbox alias setup while keeping every existing `task.id` unchanged.
 
 ### Removed
 

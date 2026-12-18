@@ -1,37 +1,23 @@
 import type { Section } from "@/lib/scope-data";
 
-// Founder's personal To-Do buckets (replaces legacy Dev Phases).
+// Founder's personal To-Do buckets (deduplicated — every item is mutually exclusive).
 export const TODO_SECTIONS: Section[] = [
   {
     id: "todo-today",
     title: "Do Today (Manual P0)",
-    focus: "Quick ~15-minute founder actions that unblock live email & lead capture",
+    focus: "Quick ~15-minute founder actions that unblock live email, lead capture & Cloudflare MCP",
     tasks: [
       {
         id: "todo-zoho-dns",
-        title: "Verify Zoho Mail DNS (MX, SPF, DKIM) in NamesLink & add aliases",
-        note: "Add Zoho's 5 MX/TXT records in NamesLink until green, skip Setup Groups, then add hello@oddbranch.xyz & support@oddbranch.xyz as free Email Aliases on nathanael@oddbranch.xyz.",
-        priority: "P0",
-        defaultStatus: "not_started",
-      },
-      {
-        id: "todo-zoho-display-name",
-        title: "Set Zoho Send Mail As names & upload HD founder avatar",
-        note: "Set hello@ → 'Oddbranch' (1 word), nathanael@ → 'Nathanael Santoso', support@ → 'Oddbranch Support', and upload nathanael-avatar-HD-office-bg.jpg to Zoho, X, LinkedIn & Peerlist.",
+        title: "Finish Zoho Mail DNS (MX/SPF/DKIM), aliases, Send Mail As & HD avatar",
+        note: "Add Zoho's 5 MX/TXT records in NamesLink until green, skip Setup Groups, add hello@ & support@ as free aliases on nathanael@, set Send Mail As ('Oddbranch', 'Nathanael Santoso', 'Oddbranch Support'), and upload nathanael-avatar-HD-office-bg.jpg.",
         priority: "P0",
         defaultStatus: "not_started",
       },
       {
         id: "todo-web3forms-key",
-        title: "Get Web3Forms Access Key & add to Vercel env vars",
-        note: "Generate free key at web3forms.com/#start for hello@oddbranch.xyz, set WEB3FORMS_ACCESS_KEY in Vercel, and redeploy.",
-        priority: "P0",
-        defaultStatus: "not_started",
-      },
-      {
-        id: "todo-test-brief-inbox",
-        title: "Send test brief on oddbranch.xyz/#contact → check Zoho Inbox",
-        note: "Confirm the form succeeds cleanly and lands in hello@oddbranch.xyz Inbox (not Spam).",
+        title: "Add Web3Forms Access Key to Vercel & test oddbranch.xyz/#contact → Zoho Inbox",
+        note: "Generate free key at web3forms.com/#start for hello@oddbranch.xyz, set WEB3FORMS_ACCESS_KEY in Vercel, redeploy, and send 1 test brief to verify Inbox delivery (not Spam).",
         priority: "P0",
         defaultStatus: "not_started",
       },
@@ -78,16 +64,9 @@ export const TODO_SECTIONS: Section[] = [
         defaultStatus: "done",
       },
       {
-        id: "todo-gsc-sitemap-recheck",
-        title: "Re-check oddbranch.xyz/sitemap.xml status in Google Search Console",
-        note: "Initial submission showed 'Couldn't fetch'; verify Googlebot now fetches the cleaned sitemap with 0 /demos/* URLs.",
-        priority: "P1",
-        defaultStatus: "not_started",
-      },
-      {
         id: "todo-portfolio-stories",
-        title: "Write personal stories & demo videos for real projects (+ Charity-Tree)",
-        note: "Draft founder story behind Swara, Playtime Tracker & TweetCleaner, and decide whether to revive or archive C:\\Dev\\Charity-Tree.",
+        title: "Write founder stories for Swara/Playtime/TweetCleaner & decide on Charity-Tree",
+        note: "Draft short personal build stories for /projects case studies and decide whether to revive or archive C:\\Dev\\Charity-Tree.",
         priority: "P2",
         defaultStatus: "not_started",
       },
@@ -144,8 +123,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-tc-gumroad-payout",
-        title: "Confirm Gumroad payout routes directly to Bank Jago IDR",
-        note: "First $19.99 Taiwan sale ($16.61 net) + PPP/PayPal/Stripe KYC done; double-check payout routing to Bank Jago IDR for minimal FX loss.",
+        title: "Confirm TweetCleaner Gumroad payouts → Bank Jago IDR",
+        note: "First $19.99 Taiwan sale ($16.61 net) + PPP/PayPal/Stripe KYC done; verify Gumroad payout routing directly to Bank Jago IDR for minimal FX loss.",
         priority: "P1",
         defaultStatus: "not_started",
       },
@@ -154,33 +133,26 @@ export const TODO_SECTIONS: Section[] = [
   {
     id: "todo-outreach-admin",
     title: "Outreach & Founder Admin",
-    focus: "Start winning clients from the 633-prospect list + payments & channels",
+    focus: "Win first studio clients from 633-prospect CSV + client payouts, social handles & tax",
     tasks: [
       {
-        id: "todo-pick-first-20",
-        title: "Shortlist first 20 targets from 633-prospect CSV",
-        note: "Pick 10 Regional AU/NZ/SG Dentists + 10 Euro/PPF Auto Workshops with obviously dated 2015 websites.",
-        priority: "P0",
-        defaultStatus: "not_started",
-      },
-      {
         id: "todo-record-5-looms",
-        title: "Record & send first 5 personalized 2-min Loom audits",
-        note: "Show their current mobile site vs marlow-dental.pages.dev (after v2 polish) or APEXWERK prototype and offer a no-call written quote.",
+        title: "Shortlist top 10–20 AU/NZ/SG prospects & send first 5 personalized Looms",
+        note: "Pick 10 Dentists + 10 Euro/PPF Auto Workshops from oddbranch_prospects_master.csv, then record & send 5 two-minute Loom audits comparing their site vs marlow-dental.pages.dev (after v2) or APEXWERK.",
         priority: "P0",
         defaultStatus: "not_started",
       },
       {
         id: "todo-setup-wise-grey",
-        title: "Verify Wise / Grey.co receiving accounts + Bank Jago test",
-        note: "Ensure US ACH / EUR SEPA / GBP / AUD receiving details are ready before sending Invoice #1.",
+        title: "Verify Wise / Grey.co client invoice receiving + Bank Jago test",
+        note: "Ensure US ACH / EUR SEPA / GBP / AUD receiving details work smoothly before sending Studio Invoice #1.",
         priority: "P1",
         defaultStatus: "not_started",
       },
       {
         id: "todo-bing-ig-x",
-        title: "Import GSC to Bing + add IG bio link + claim X @oddbranchxyz",
-        note: "Quick 10-minute distribution sweep once Zoho Mail hello@oddbranch.xyz is verified.",
+        title: "Claim X @oddbranchxyz, add IG mobile bio link & sync HD avatar",
+        note: "Once hello@oddbranch.xyz is live: claim X @oddbranchxyz, add https://oddbranch.xyz to IG bio via phone, and upload nathanael-avatar-HD-office-bg.jpg to X, LinkedIn & Peerlist.",
         priority: "P1",
         defaultStatus: "not_started",
       },
@@ -200,18 +172,18 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-aeo-analytics-setup",
-        title: "Add GA4 AI Search channel & check ChatGPT Business Hub",
-        note: "Add GA4 channel regex (chatgpt|perplexity|gemini|claude|copilot), request GSC re-indexing for / and /founding-slot after deploy, and check chatgpt.com/business-hub.",
+        title: "Search & AI sweep: GSC sitemap/re-index, Bing import, GA4 AI channel & ChatGPT Hub",
+        note: "Re-check oddbranch.xyz/sitemap.xml & request re-indexing (/ and /founding-slot) in GSC, import GSC into Bing Webmaster Tools, add GA4 AI Search channel regex (chatgpt|perplexity|gemini|claude|copilot), and check chatgpt.com/business-hub.",
         priority: "P1",
         defaultStatus: "not_started",
       },
       {
         id: "todo-aeo-week1-profiles",
-        title: "Claim Crunchbase, GitHub Org, Trustpilot, GoodFirms & StackShare",
-        note: "Verify with hello@oddbranch.xyz + exact Yogyakarta canonical bio, then pass the 5 live URLs to Dev Agent for Organization.sameAs (skip Fazier free, Uneed free & LinkedIn /pulse/).",
+        title: "Claim Crunchbase, Trustpilot, GoodFirms & StackShare (+ GitHub Org README)",
+        note: "Verify with hello@oddbranch.xyz + exact Yogyakarta canonical bio, add .github/profile/README.md to already-claimed github.com/oddbranch, then pass live URLs to Dev Agent for Organization.sameAs (skip Fazier free, Uneed free & LinkedIn /pulse/).",
         priority: "P1",
         defaultStatus: "not_started",
-        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent software and web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom business websites, online booking flows, and Manifest V3 Chrome extensions — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org** (\`github.com/oddbranch/.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Dev & Chrome Extensions; list $950 Sprint & $450 Rescue)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)`,
+        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent software and web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom business websites, online booking flows, and Manifest V3 Chrome extensions — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org README** (already claimed \`github.com/oddbranch\` → add \`.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Dev & Chrome Extensions; list $950 Sprint & $450 Rescue)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)`,
       },
       {
         id: "todo-aeo-4-articles",
@@ -222,7 +194,7 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-aeo-youtube-demos",
-        title: "Record 2 YouTube demos (<2 min) with .srt captions",
+        title: "Record 2 YouTube AEO demos (<2 min) with .srt captions",
         note: "Demo /tools/chrome-manifest-v3-permission-auditor & marlow-dental.pages.dev, say 'Oddbranch (oddbranch.xyz)' in first 20s, and send URLs to Dev Agent for VideoObject schema.",
         priority: "P2",
         defaultStatus: "not_started",

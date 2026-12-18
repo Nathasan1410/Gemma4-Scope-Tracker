@@ -32,3 +32,4 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 
 - Removed the `Resources` tab and `/api/resource` route to eliminate clutter and bloat.
 - Removed unused `src/lib/dev-phases.ts`.
+- Deduplicated overlapping Founder To-Do items in `src/lib/todo-data.ts` (merged `todo-zoho-display-name` into `todo-zoho-dns`, `todo-test-brief-inbox` into `todo-web3forms-key`, `todo-gsc-sitemap-recheck` + Bing import into `todo-aeo-analytics-setup`, and `todo-pick-first-20` into `todo-record-5-looms`; clarified `github.com/oddbranch` already claimed and narrowed `todo-portfolio-stories` vs `todo-aeo-youtube-demos`).

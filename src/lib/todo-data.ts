@@ -38,8 +38,8 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-review-v10",
-        title: "Inspect cleaned oddbranch.xyz live (Hero, Playtime & Swara videos)",
-        note: "Confirm travertine hero is back, Playtime 60fps & Swara 1080p videos autoplay cleanly, and zero /demos/* slop remains.",
+        title: "Fix 4 real pixel bugs on oddbranch.xyz & 4 bugs on marlow-dental.pages.dev",
+        note: "Paste Part 1 of oddbranch_battle_pack_ready_to_execute.md to Dev Agent: fix Marlow invisible white nav links on cream, header/text collision, dark hero right-bottom CTA & wrapping pill; fix Oddbranch clipped navbar text, stale 'oddbranch studio.' screenshot, MagnetGrid blobs & add Marlow showcase link.",
         priority: "P0",
         defaultStatus: "not_started",
       },
@@ -138,8 +138,8 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-record-5-looms",
-        title: "Run 14-day split test: 10 Dentist Looms + 10 Euro/PPF Auto Looms/DMs",
-        note: "Start Wave 1 with 10 regional AU/NZ/SG Dentists (marlow-dental.pages.dev v2), then Wave 2 with 10 Euro/PPF Auto Workshops (apexwerk-auto.pages.dev) via hello@oddbranch.xyz & IG DM — let reply-to-deposit speed decide which niche scales.",
+        title: "Message first 5–10 verified broken-site leads (27-lead Battle Pack ready!)",
+        note: "Start with Top 5 layups (Detail Lab SG expired SSL, KD Auto Adelaide dead DNS, Protouch NZ broken +61 call link, Royal Oak Dental NZ wordpress@example.com, Pang & Ng SG /blank Call Us) from oddbranch_battle_pack_ready_to_execute.md — pre-sell 1-page preview + $350–$450 Founding Sprint (50/50).",
         priority: "P0",
         defaultStatus: "not_started",
       },

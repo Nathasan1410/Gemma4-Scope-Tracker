@@ -21,6 +21,7 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 
 - Updated `todo-setup-wise-grey` and `ops-wise-grey-payouts` after verifying Wise Business Indonesia is send-only (switched primary client invoice rails to Grey.co for USD/EUR/GBP + Payoneer for AUD → Bank Jago IDR, with Upwork Direct Contracts optional escrow).
 - Calibrated `todo-record-5-looms` to a controlled 14-day split test (10 Independent Dentists via Marlow Dental v2 + 10 Euro/PPF Auto Workshops via APEXWERK) to measure real reply-to-deposit velocity before picking 1 niche.
+- Updated `todo-review-v10` with exact pixel-verified visual bugs found on `oddbranch.xyz` & `marlow-dental.pages.dev` (invisible cream-on-white nav links, hero contrast, clipped rolling navbar text, stale `oddbranch studio.` screenshot) and updated `todo-record-5-looms` with the 27 live-verified broken-site AU/NZ/SG hot leads.
 
 ### Notes
 

@@ -59,11 +59,11 @@ export const SECTIONS: Section[] = [
       },
       {
         id: "ob-web-api-brief-env",
-        title: "Wire /api/brief to hello@oddbranch.xyz inbox",
-        note: "Add WEB3FORMS_ACCESS_KEY (or RESEND_API_KEY) in Vercel env vars and verify live inbox delivery.",
+        title: "Wire oddbranch.xyz/#contact to hello@oddbranch.xyz via Web3Forms",
+        note: "NEXT_PUBLIC_WEB3FORMS_KEY + WEB3FORMS_ACCESS_KEY set in Vercel and browser-side Web3Forms submission deployed live; switch Web3Forms recipient to hello@oddbranch.xyz and send 1 browser test.",
         priority: "P0",
-        defaultStatus: "not_started",
-        briefMd: `### Steps\n1. Open \`https://web3forms.com/#start\` and generate a free Access Key for \`hello@oddbranch.xyz\`.\n2. Add \`WEB3FORMS_ACCESS_KEY\` in Vercel Project Settings → Environment Variables.\n3. Redeploy and submit a real test brief from \`https://oddbranch.xyz/#contact\`.`,
+        defaultStatus: "in_progress",
+        briefMd: `### Done\n- Added \`NEXT_PUBLIC_WEB3FORMS_KEY\` & \`WEB3FORMS_ACCESS_KEY\` in Vercel Production.\n- Updated \`ProjectBriefSection.tsx\` to use Web3Forms official browser-side POST (avoids Cloudflare 403 on Vercel server IPs) with \`/api/brief\` fallback, and redeployed live.\n### Remaining (2 min)\n1. In Web3Forms Dashboard (\`Oddbranch\` form settings), switch recipient email from \`nthnael.san1410@gmail.com\` → \`hello@oddbranch.xyz\`.\n2. Submit 1 real test brief from your browser on \`https://oddbranch.xyz/#contact\` and confirm inbox delivery.`,
       },
       {
         id: "ob-web-bing-webmaster",

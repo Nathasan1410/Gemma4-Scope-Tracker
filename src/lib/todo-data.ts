@@ -16,10 +16,10 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-web3forms-key",
-        title: "Add Web3Forms Access Key to Vercel & test oddbranch.xyz/#contact → Zoho Inbox",
-        note: "Generate free key at web3forms.com/#start for hello@oddbranch.xyz, set WEB3FORMS_ACCESS_KEY in Vercel, redeploy, and send 1 test brief to verify Inbox delivery (not Spam).",
+        title: "Switch Web3Forms recipient to hello@oddbranch.xyz & test oddbranch.xyz/#contact",
+        note: "Key is already wired in Vercel & deployed live on oddbranch.xyz (browser-side Web3Forms). Open Web3Forms Dashboard → Oddbranch → switch recipient from Gmail to hello@oddbranch.xyz, then submit 1 live test brief in Chrome.",
         priority: "P0",
-        defaultStatus: "not_started",
+        defaultStatus: "in_progress",
       },
       {
         id: "todo-cf-plugin-signin",

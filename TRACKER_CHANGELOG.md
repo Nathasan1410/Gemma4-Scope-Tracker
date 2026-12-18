@@ -16,6 +16,7 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 - Added Roadmap milestone `ob-web-offsite-aeo` (Off-site AEO & entity disambiguation for Google AI Overview, ChatGPT & Perplexity) and new Founder To-Do bucket `Oddbranch AEO & Entity` (`todo-aeo-authority`) with 5 non-duplicate execution tasks.
 - Added deduplicated Roadmap items `ops-cloudflare-media-stack` (Commercial Media CLI Unsplash/Pixabay/Openverse + Wrangler + Cloudflare Antigravity plugin) and `ob-web-portfolio-stories-media` (founder project stories, demo videos & Charity-Tree decision).
 - Added deduplicated Founder To-Do items `todo-cf-plugin-signin` (restart agy + sign in to Cloudflare MCP via `/plugin`), `todo-gsc-sitemap-recheck`, and `todo-portfolio-stories`.
+- Added default-on Dark Mode (`#0b0b0e` soft charcoal + `[ob.]` `#f2ff37` accents) with header Light/Dark toggle switch persisted in `localStorage` (`oddbranch-board:theme`) and zero white-flash init script.
 
 ### Changed
 

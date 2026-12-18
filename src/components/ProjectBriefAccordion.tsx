@@ -33,23 +33,25 @@ export function ProjectBriefAccordion({
   }, []);
 
   return (
-    <div className="rounded-2xl border border-zinc-200 bg-white">
+    <div className="rounded-2xl border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/90">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-left"
       >
-        <div className="text-sm font-semibold text-zinc-900">{title}</div>
-        <span className="text-xs font-medium text-zinc-500">{open ? "Collapse" : "Expand"}</span>
+        <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
+        <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+          {open ? "Collapse" : "Expand"}
+        </span>
       </button>
       {open ? (
         <div className="px-4 pb-4">
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-3">
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-3 dark:border-zinc-800 dark:bg-zinc-950/70">
             {!loaded ? (
-              <div className="text-xs text-zinc-500">Loading…</div>
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">Loading…</div>
             ) : md.trim().length === 0 ? (
-              <div className="text-xs text-zinc-500">
-                Empty. Edit <span className="font-medium text-zinc-700">public/brief.md</span>.
+              <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                Empty. Edit <span className="font-medium text-zinc-700 dark:text-zinc-300">public/brief.md</span>.
               </div>
             ) : (
               <MarkdownBlock md={md} />

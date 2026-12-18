@@ -19,6 +19,8 @@ import { MarkdownBlock } from "@/components/MarkdownBlock";
 type TrackerTab = "roadmap" | "todo" | "reports" | "changelog";
 type SyncMode = "loading" | "local" | "shared";
 
+const THEME_STORAGE_KEY = "oddbranch-board:theme";
+
 function buildDefaultStatusMap(sections: Section[]) {
   const map: Record<string, TaskStatus> = {};
   for (const s of sections) for (const t of s.tasks) map[t.id] = t.defaultStatus ?? "not_started";
@@ -122,10 +124,37 @@ export default function Home() {
   const [changelogEntries, setChangelogEntries] = useState<ChangelogEntry[]>([]);
   const [selectedChangelogId, setSelectedChangelogId] = useState<string>("");
   const [showAllPriorities, setShowAllPriorities] = useState(true);
+  const [isDark, setIsDark] = useState(true);
   const [syncMode, setSyncMode] = useState<SyncMode>("loading");
   const [statusById, setStatusById] = useState<Record<string, TaskStatus>>(() =>
     buildDefaultStatusMap([...SECTIONS, ...TODO_SECTIONS]),
   );
+
+  useEffect(() => {
+    try {
+      const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      const nextDark = savedTheme ? savedTheme === "dark" : true;
+      // Syncing initial theme state on mount from localStorage/DOM.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setIsDark(nextDark);
+      document.documentElement.classList.toggle("dark", nextDark);
+    } catch {
+      document.documentElement.classList.add("dark");
+    }
+  }, []);
+
+  function toggleTheme() {
+    setIsDark((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next ? "dark" : "light");
+      } catch {
+        // Ignore storage errors.
+      }
+      return next;
+    });
+  }
 
   useEffect(() => {
     const stored = loadStoredState();
@@ -429,7 +458,7 @@ export default function Home() {
   const showPriorityFilter = activeTab === "roadmap" || activeTab === "todo";
 
   return (
-    <div className="min-h-dvh bg-[radial-gradient(1200px_600px_at_20%_-10%,#f4f4f5,transparent),radial-gradient(900px_500px_at_90%_0%,#e4e4e7,transparent),linear-gradient(to_bottom,#fafafa,#f4f4f5)]">
+    <div className="min-h-dvh bg-[radial-gradient(1200px_600px_at_20%_-10%,#f4f4f5,transparent),radial-gradient(900px_500px_at_90%_0%,#e4e4e7,transparent),linear-gradient(to_bottom,#fafafa,#f4f4f5)] dark:bg-[radial-gradient(1200px_600px_at_20%_-10%,#18181d,transparent),radial-gradient(900px_500px_at_90%_0%,#141418,transparent),linear-gradient(to_bottom,#0b0b0e,#0e0e12)]">
       <div className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-8">
         <header className="flex shrink-0 flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
@@ -441,20 +470,24 @@ export default function Home() {
                 [ob.]
               </span>
               <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Oddbranch Board</h1>
-                <p className="mt-0.5 text-sm text-zinc-600">
+                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                  Oddbranch Board
+                </h1>
+                <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
                   Studio roadmap, personal To-Do, and TweetCleaner tracker.
                 </p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex h-9 rounded-full border border-zinc-200 bg-white p-0.5">
+              <div className="flex h-9 rounded-full border border-zinc-200 bg-white p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
                 <button
                   type="button"
                   onClick={() => setActiveTab("roadmap")}
                   className={[
                     "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "roadmap" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    activeTab === "roadmap"
+                      ? "bg-zinc-900 text-white dark:bg-[#f2ff37] dark:text-[#111111]"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
                   ].join(" ")}
                   aria-pressed={activeTab === "roadmap"}
                 >
@@ -465,7 +498,9 @@ export default function Home() {
                   onClick={() => setActiveTab("todo")}
                   className={[
                     "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "todo" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    activeTab === "todo"
+                      ? "bg-zinc-900 text-white dark:bg-[#f2ff37] dark:text-[#111111]"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
                   ].join(" ")}
                   aria-pressed={activeTab === "todo"}
                 >
@@ -476,7 +511,9 @@ export default function Home() {
                   onClick={() => setActiveTab("reports")}
                   className={[
                     "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "reports" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    activeTab === "reports"
+                      ? "bg-zinc-900 text-white dark:bg-[#f2ff37] dark:text-[#111111]"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
                   ].join(" ")}
                   aria-pressed={activeTab === "reports"}
                 >
@@ -487,7 +524,9 @@ export default function Home() {
                   onClick={() => setActiveTab("changelog")}
                   className={[
                     "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "changelog" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    activeTab === "changelog"
+                      ? "bg-zinc-900 text-white dark:bg-[#f2ff37] dark:text-[#111111]"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
                   ].join(" ")}
                   aria-pressed={activeTab === "changelog"}
                 >
@@ -501,15 +540,39 @@ export default function Home() {
                   className={[
                     "h-9 rounded-full border px-3 text-xs font-semibold transition",
                     showAllPriorities
-                      ? "border-zinc-900 bg-zinc-900 text-white"
-                      : "border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50",
+                      ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
+                      : "border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800",
                   ].join(" ")}
                   aria-pressed={showAllPriorities}
                 >
                   {showAllPriorities ? "Showing: All (P0–P2)" : "Focus: P0 only"}
                 </button>
               ) : null}
-              <span className="inline-flex h-9 items-center rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={isDark}
+                aria-label="Toggle dark mode"
+                onClick={toggleTheme}
+                className="inline-flex h-9 items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-800 transition hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+              >
+                <span>{isDark ? "Dark" : "Light"}</span>
+                <span
+                  aria-hidden="true"
+                  className={[
+                    "relative inline-flex h-4 w-7 items-center rounded-full transition-colors",
+                    isDark ? "bg-[#f2ff37]" : "bg-zinc-300",
+                  ].join(" ")}
+                >
+                  <span
+                    className={[
+                      "inline-block h-3 w-3 rounded-full transition-transform",
+                      isDark ? "translate-x-3.5 bg-[#111111]" : "translate-x-0.5 bg-white",
+                    ].join(" ")}
+                  />
+                </span>
+              </button>
+              <span className="inline-flex h-9 items-center rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                 {syncMode === "loading" ? "Sync: checking" : syncMode === "shared" ? "Sync: shared" : "Sync: local"}
               </span>
             </div>
@@ -518,12 +581,13 @@ export default function Home() {
 
         <main className="mt-6 grid min-h-0 flex-1 grid-cols-1 gap-4 lg:grid-cols-[360px_1fr]">
           <section className="min-h-0">
-            <div className="h-full rounded-3xl border border-zinc-200 bg-white/60 p-3 backdrop-blur">
+            <div className="h-full rounded-3xl border border-zinc-200 bg-white/60 p-3 backdrop-blur dark:border-zinc-800/90 dark:bg-zinc-900/50">
               <div className="h-full overflow-auto pr-1">
                 {activeTab === "changelog" ? (
                   changelogEntries.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
-                      No changelog entries yet. Edit <span className="font-medium text-zinc-900">TRACKER_CHANGELOG.md</span>.
+                    <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                      No changelog entries yet. Edit{" "}
+                      <span className="font-medium text-zinc-900 dark:text-zinc-100">TRACKER_CHANGELOG.md</span>.
                     </div>
                   ) : (
                     <div className="grid gap-3">
@@ -534,16 +598,18 @@ export default function Home() {
                           onClick={() => setSelectedChangelogId(e.id)}
                           className={[
                             "w-full rounded-2xl border p-4 text-left transition",
-                            "bg-white hover:bg-zinc-50",
-                            e.id === selectedChangelogId ? "border-zinc-900 ring-2 ring-zinc-900/10" : "border-zinc-200",
+                            "bg-white hover:bg-zinc-50 dark:bg-zinc-900/90 dark:hover:bg-zinc-800/80",
+                            e.id === selectedChangelogId
+                              ? "border-zinc-900 ring-2 ring-zinc-900/10 dark:border-[#f2ff37]/80 dark:ring-[#f2ff37]/15"
+                              : "border-zinc-200 dark:border-zinc-800",
                           ].join(" ")}
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
-                              <div className="text-sm font-semibold text-zinc-900">{e.date}</div>
-                              <div className="mt-1 text-xs leading-5 text-zinc-600">{e.summary}</div>
+                              <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{e.date}</div>
+                              <div className="mt-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{e.summary}</div>
                             </div>
-                            <div className="shrink-0 rounded-xl bg-zinc-900 px-3 py-2 text-[11px] font-semibold text-white">
+                            <div className="shrink-0 rounded-xl bg-zinc-900 px-3 py-2 text-[11px] font-semibold text-white dark:bg-zinc-800 dark:text-[#f2ff37]">
                               {e.sections.added.length + e.sections.changed.length + e.sections.removed.length}
                             </div>
                           </div>
@@ -554,19 +620,20 @@ export default function Home() {
                 ) : activeTab === "reports" ? (
                   <div className="grid gap-3">
                     <div className="flex items-center justify-between gap-3 px-1">
-                      <div className="text-xs font-semibold text-zinc-700">Reports</div>
+                      <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Reports</div>
                       <button
                         type="button"
                         onClick={createNewReport}
-                        className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50"
+                        className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
                       >
                         + New
                       </button>
                     </div>
 
                     {reports.length === 0 ? (
-                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
-                        No reports yet. Click <span className="font-medium text-zinc-900">+ New</span> to start one.
+                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                        No reports yet. Click{" "}
+                        <span className="font-medium text-zinc-900 dark:text-zinc-100">+ New</span> to start one.
                       </div>
                     ) : (
                       <div className="grid gap-3">
@@ -584,16 +651,20 @@ export default function Home() {
                               onClick={() => setSelectedReportId(r.id)}
                               className={[
                                 "w-full rounded-2xl border p-4 text-left transition",
-                                "bg-white hover:bg-zinc-50",
-                                r.id === selectedReportId ? "border-zinc-900 ring-2 ring-zinc-900/10" : "border-zinc-200",
+                                "bg-white hover:bg-zinc-50 dark:bg-zinc-900/90 dark:hover:bg-zinc-800/80",
+                                r.id === selectedReportId
+                                  ? "border-zinc-900 ring-2 ring-zinc-900/10 dark:border-[#f2ff37]/80 dark:ring-[#f2ff37]/15"
+                                  : "border-zinc-200 dark:border-zinc-800",
                               ].join(" ")}
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                  <div className="text-sm font-semibold text-zinc-900">{r.title || "Untitled report"}</div>
-                                  <div className="mt-1 text-xs leading-5 text-zinc-600">{summary}</div>
+                                  <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                    {r.title || "Untitled report"}
+                                  </div>
+                                  <div className="mt-1 text-xs leading-5 text-zinc-600 dark:text-zinc-400">{summary}</div>
                                 </div>
-                                <div className="shrink-0 rounded-xl bg-zinc-900 px-3 py-2 text-[11px] font-semibold text-white">
+                                <div className="shrink-0 rounded-xl bg-zinc-900 px-3 py-2 text-[11px] font-semibold text-white dark:bg-zinc-800 dark:text-[#f2ff37]">
                                   {shortDate}
                                 </div>
                               </div>
@@ -604,8 +675,9 @@ export default function Home() {
                     )}
                   </div>
                 ) : activeSections.length === 0 ? (
-                  <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
-                    No sections yet. Add them in <span className="font-medium text-zinc-900">{dataFile}</span>.
+                  <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                    No sections yet. Add them in{" "}
+                    <span className="font-medium text-zinc-900 dark:text-zinc-100">{dataFile}</span>.
                   </div>
                 ) : (
                   <div className="grid gap-3">
@@ -626,13 +698,13 @@ export default function Home() {
           </section>
 
           <section className="min-h-0">
-            <div className="h-full overflow-auto rounded-3xl border border-zinc-200 bg-white/70 p-5 backdrop-blur">
+            <div className="h-full overflow-auto rounded-3xl border border-zinc-200 bg-white/70 p-5 backdrop-blur dark:border-zinc-800/90 dark:bg-zinc-900/55">
               {activeTab === "changelog" ? (
                 (() => {
                   const entry = changelogEntries.find((e) => e.id === selectedChangelogId) ?? changelogEntries[0];
                   if (!entry) {
                     return (
-                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
+                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                         Pick a date on the left.
                       </div>
                     );
@@ -641,9 +713,9 @@ export default function Home() {
                   const SectionBlock = ({ title, items }: { title: string; items: string[] }) => {
                     if (items.length === 0) return null;
                     return (
-                      <div className="rounded-2xl border border-zinc-200 bg-white p-4">
-                        <div className="text-sm font-semibold text-zinc-900">{title}</div>
-                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-zinc-700">
+                      <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/90">
+                        <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</div>
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-zinc-700 dark:text-zinc-300">
                           {items.map((it, idx) => (
                             <li key={`${title}-${idx}`}>{it}</li>
                           ))}
@@ -656,10 +728,10 @@ export default function Home() {
                     <>
                       <div className="flex items-start justify-between gap-4">
                         <div>
-                          <div className="text-lg font-semibold text-zinc-900">{entry.date}</div>
-                          <div className="mt-1 text-sm text-zinc-600">{entry.summary}</div>
+                          <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">{entry.date}</div>
+                          <div className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{entry.summary}</div>
                         </div>
-                        <div className="shrink-0 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700">
+                        <div className="shrink-0 rounded-2xl border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                           {entry.sections.added.length + entry.sections.changed.length + entry.sections.removed.length} changes
                         </div>
                       </div>
@@ -678,7 +750,7 @@ export default function Home() {
                   const report = reports.find((r) => r.id === selectedReportId) ?? reports[0];
                   if (!report) {
                     return (
-                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
+                      <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                         No reports yet. Create one from the left panel.
                       </div>
                     );
@@ -701,20 +773,20 @@ export default function Home() {
                             value={report.title}
                             onChange={(e) => updateReport(report.id, { title: e.target.value })}
                             placeholder="Report title"
-                            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-lg font-semibold text-zinc-900 outline-none focus:border-zinc-900"
+                            className="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2 text-lg font-semibold text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
                           />
-                          <div className="mt-1 text-xs text-zinc-500">
+                          <div className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                             Updated {report.updatedAt.slice(0, 19).replace("T", " ")}
                           </div>
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
-                          <span className="rounded-full border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700">
+                          <span className="rounded-full border border-zinc-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                             {statusLabel}
                           </span>
                           <button
                             type="button"
                             onClick={createNewReport}
-                            className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50"
+                            className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
                           >
                             + New
                           </button>
@@ -727,7 +799,7 @@ export default function Home() {
                                 // ignore
                               }
                             }}
-                            className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50"
+                            className="h-9 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
                           >
                             Copy MD
                           </button>
@@ -735,20 +807,20 @@ export default function Home() {
                       </div>
 
                       <div className="mt-5 grid gap-4 lg:grid-cols-2">
-                        <div className="rounded-2xl border border-zinc-200 bg-white p-4">
-                          <div className="text-xs font-semibold text-zinc-700">Write</div>
+                        <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/90">
+                          <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Write</div>
                           <textarea
                             value={report.md}
                             onChange={(e) => updateReport(report.id, { md: e.target.value })}
-                            className="mt-3 min-h-[340px] w-full resize-y rounded-xl border border-zinc-200 bg-white px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-zinc-900"
+                            className="mt-3 min-h-[340px] w-full resize-y rounded-xl border border-zinc-200 bg-white px-3 py-2 font-mono text-xs text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
                             placeholder={"# What’s done so far\n\n- Shipped …\n- Fixed …\n- Next: …"}
                           />
                         </div>
-                        <div className="rounded-2xl border border-zinc-200 bg-white p-4">
-                          <div className="text-xs font-semibold text-zinc-700">Preview</div>
+                        <div className="rounded-2xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/90">
+                          <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">Preview</div>
                           <div className="mt-3">
                             {report.md.trim().length === 0 ? (
-                              <div className="text-sm text-zinc-600">Empty.</div>
+                              <div className="text-sm text-zinc-600 dark:text-zinc-400">Empty.</div>
                             ) : (
                               <MarkdownBlock md={report.md} />
                             )}
@@ -759,14 +831,17 @@ export default function Home() {
                   );
                 })()
               ) : !selectedSection ? (
-                <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600">
-                  Pick a section on the left (or add one in <span className="font-medium text-zinc-900">{dataFile}</span>).
+                <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                  Pick a section on the left (or add one in{" "}
+                  <span className="font-medium text-zinc-900 dark:text-zinc-100">{dataFile}</span>).
                 </div>
               ) : (
                 <>
                   <div className="flex flex-col gap-1">
-                    <div className="text-lg font-semibold text-zinc-900">{selectedSection.title}</div>
-                    <div className="text-sm text-zinc-600">{selectedSection.focus}</div>
+                    <div className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
+                      {selectedSection.title}
+                    </div>
+                    <div className="text-sm text-zinc-600 dark:text-zinc-400">{selectedSection.focus}</div>
                   </div>
 
                   <div className="mt-5 grid gap-3">
@@ -775,7 +850,7 @@ export default function Home() {
                     {activeTab === "todo" ? (
                       <form
                         onSubmit={addCustomTodo}
-                        className="rounded-2xl border border-zinc-200 bg-white p-3.5"
+                        className="rounded-2xl border border-zinc-200 bg-white p-3.5 dark:border-zinc-800 dark:bg-zinc-900/90"
                       >
                         <div className="flex flex-col gap-2 sm:flex-row">
                           <input
@@ -783,14 +858,14 @@ export default function Home() {
                             value={newTodoTitle}
                             onChange={(e) => setNewTodoTitle(e.target.value)}
                             placeholder={`Add a quick to-do to "${selectedSection.title}"…`}
-                            className="h-9 flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
+                            className="h-9 flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-500"
                           />
                           <div className="flex items-center gap-2">
                             <select
                               aria-label="Priority"
                               value={newTodoPriority}
                               onChange={(e) => setNewTodoPriority(e.target.value as Priority)}
-                              className="h-9 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 outline-none focus:border-zinc-900"
+                              className="h-9 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:focus:border-zinc-500"
                             >
                               <option value="P0">P0</option>
                               <option value="P1">P1</option>
@@ -799,7 +874,7 @@ export default function Home() {
                             <button
                               type="submit"
                               disabled={!newTodoTitle.trim()}
-                              className="h-9 shrink-0 rounded-xl bg-zinc-900 px-4 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                              className="h-9 shrink-0 rounded-xl bg-zinc-900 px-4 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#f2ff37] dark:text-[#111111] dark:hover:bg-[#e5f22d]"
                             >
                               + Add
                             </button>
@@ -811,7 +886,7 @@ export default function Home() {
                             value={newTodoNote}
                             onChange={(e) => setNewTodoNote(e.target.value)}
                             placeholder="Optional short note or link…"
-                            className="mt-2 h-8 w-full rounded-lg border border-zinc-200 bg-white px-3 text-xs text-zinc-700 outline-none focus:border-zinc-900"
+                            className="mt-2 h-8 w-full rounded-lg border border-zinc-200 bg-white px-3 text-xs text-zinc-700 outline-none focus:border-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-zinc-500"
                           />
                         ) : null}
                       </form>

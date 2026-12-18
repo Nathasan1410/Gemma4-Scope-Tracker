@@ -1,13 +1,13 @@
 # Oddbranch — Studio & Product Brief
 
 ## Core Identity
-- **Brand:** Oddbranch (1 word; `hello@oddbranch.xyz` · Solo, Indonesia `WIB / UTC+7`)
-- **Live Assets:** `oddbranch.xyz` (Studio) · `tweetcleaner.oddbranch.xyz` (Chrome MV3 Extension v2.5.3) · `oddbranch-board.vercel.app` (Internal Board)
+- **Brand:** Oddbranch (1 word; `hello@oddbranch.xyz` · Yogyakarta, Indonesia `GMT+7`)
+- **Live Assets:** `oddbranch.xyz` (Studio) · `tweetcleaner.oddbranch.xyz` (Chrome MV3 Extension `v2.6.1`, 14 languages) · `marlow-dental.pages.dev` (Standalone Dental Prototype v1) · `oddbranch-board.vercel.app` (Internal Board)
 
 ## Focus Pillars
-1. **High-Converting Websites & Booking Flows:** Tier-1 LA/NYC/London-grade rebuilds for Dental Clinics, Auto Specialists/Bengkel, Clinics & Boutique Agencies across AU, NZ, SG, UK/IE & EU.
+1. **High-Converting Websites & Booking Flows:** Standalone Tier-1 LA/NYC/London-grade rebuilds on Cloudflare Pages (`*.pages.dev`) for Dental Clinics, Auto Specialists/Bengkel, Clinics & Boutique Agencies across AU, NZ, SG, UK/IE & EU.
 2. **Custom Chrome Extensions & CWS Rescues:** Built on real production proof from **TweetCleaner by Oddbranch** (`$450` rejection rescue / `$950+` custom MV3 sprint).
-3. **TweetCleaner by Oddbranch:** Zero-OAuth client-side X cleanup extension (`500/mo` free + `$19.99` Gumroad Pro LTD).
+3. **TweetCleaner by Oddbranch:** Zero-OAuth client-side X cleanup extension (`100` free lifetime deletions + `$19.99` Gumroad Pro LTD + GitHub Docs Hub).
 
 ## First $1,000 Operating Loop
 1. **Async-First Intake:** 60-second brief or 2-minute personalized Loom audit → fixed-price written scope in 24h (zero mandatory sales calls).

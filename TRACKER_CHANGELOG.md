@@ -15,6 +15,18 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 - Marked `ops-zoho-dns-finish` and `todo-zoho-dns` as completed (`defaultStatus: "done"`) after verifying 5/5 Zoho DNS records (`MX`, `SPF`, `DKIM`), 1-inbox aliases (`hello@`, `nathanael@`, `support@`), and live incoming Web3Forms email via Zoho Mail MCP.
 - Marked `ob-web-api-brief-env` and `todo-web3forms-key` as completed (`defaultStatus: "done"`) after verifying `hello@oddbranch.xyz` in Web3Forms and confirming a live Chrome submission on `oddbranch.xyz/#contact` landed cleanly in Zoho Inbox (all `Do Today (Manual P0)` items complete).
 
+## 2026-12-19 111-Source Sales Truth, Compliance & Payment Rail Calibration
+
+### Changed
+
+- Updated `todo-setup-wise-grey` and `ops-wise-grey-payouts` after verifying Wise Business Indonesia is send-only (switched primary client invoice rails to Grey.co for USD/EUR/GBP + Payoneer for AUD → Bank Jago IDR, with Upwork Direct Contracts optional escrow).
+- Calibrated `todo-record-5-looms` to a controlled 14-day split test (10 Independent Dentists via Marlow Dental v2 + 10 Euro/PPF Auto Workshops via APEXWERK) to measure real reply-to-deposit velocity before picking 1 niche.
+
+### Notes
+
+- Confirmed Chrome Web Store Spam & Abuse policy + US FTC 16 CFR Part 465 (§ 465.4, up to $53,088/violation) strictly prohibit offering a $10 Gumroad discount in exchange for a 5-star review; keep TweetCleaner review prompts strictly neutral and un-gated.
+- Confirmed Cloudflare Pages ($0/mo commercial static) beats Vercel Hobby (non-commercial TOS restriction) for client sites, paired with transparent $95–$195/mo Care Plans.
+
 ## 2026-12-18 Oddbranch & TweetCleaner Board Setup
 
 ### Added

@@ -138,15 +138,15 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-record-5-looms",
-        title: "Shortlist top 10–20 AU/NZ/SG prospects & send first 5 personalized Looms",
-        note: "Pick 10 Dentists + 10 Euro/PPF Auto Workshops from oddbranch_prospects_master.csv, then record & send 5 two-minute Loom audits comparing their site vs marlow-dental.pages.dev (after v2) or APEXWERK.",
+        title: "Run 14-day split test: 10 Dentist Looms + 10 Euro/PPF Auto Looms/DMs",
+        note: "Start Wave 1 with 10 regional AU/NZ/SG Dentists (marlow-dental.pages.dev v2), then Wave 2 with 10 Euro/PPF Auto Workshops (apexwerk-auto.pages.dev) via hello@oddbranch.xyz & IG DM — let reply-to-deposit speed decide which niche scales.",
         priority: "P0",
         defaultStatus: "not_started",
       },
       {
         id: "todo-setup-wise-grey",
-        title: "Verify Wise / Grey.co client invoice receiving + Bank Jago test",
-        note: "Ensure US ACH / EUR SEPA / GBP / AUD receiving details work smoothly before sending Studio Invoice #1.",
+        title: "Verify Grey.co (USD/EUR/GBP) + Payoneer (AUD) → Bank Jago IDR",
+        note: "Wise Business Indonesia is send-only & Stripe ID is invite-only; use Grey.co + Payoneer as primary invoice rails (Upwork Direct Contracts optional escrow for Project #1; PayPal ~7–8% drag as last resort).",
         priority: "P1",
         defaultStatus: "not_started",
       },

@@ -302,8 +302,8 @@ export const SECTIONS: Section[] = [
       },
       {
         id: "ops-wise-grey-payouts",
-        title: "Set up Wise / Grey.co for low-fee international invoices",
-        note: "Receive USD/EUR/GBP/AUD/SGD directly to Bank Jago IDR; avoid PayPal 7.4–8.4% fees & 21-day holds.",
+        title: "Set up Grey.co (USD/EUR/GBP) + Payoneer (AUD) for international invoices",
+        note: "Wise Business Indonesia is send-only & Stripe ID is invite-only; receive via Grey.co + Payoneer → Bank Jago IDR (PayPal ~7–8% drag last resort; Upwork Direct Contracts escrow optional).",
         priority: "P1",
         defaultStatus: "not_started",
       },

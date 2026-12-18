@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oddbranch Board
 
-## Getting Started
+Single-page internal tracker for **Oddbranch** and **TweetCleaner**: Roadmap, personal Founder To-Do (with inline quick-add), Reports, and Changelog — with instant local + Vercel Blob persistence.
 
-First, run the development server:
+## Run
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Edit Data
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Roadmap: `src/lib/scope-data.ts` (`SECTIONS`)
+- Founder To-Do: `src/lib/todo-data.ts` (`TODO_SECTIONS`) — or add custom to-dos directly in the browser UI
+- Studio brief: `public/brief.md`
+- Changelog: `TRACKER_CHANGELOG.md`
 
-## Learn More
+See `AGENTS.md` and `docs/guides/` for per-segment AI agent update guides (`ROADMAP_GUIDE.md`, `TODO_GUIDE.md`, `REPORTS_AND_CHANGELOG_GUIDE.md`, `BRIEF_GUIDE.md`).
 
-To learn more about Next.js, take a look at the following resources:
+## Persistence
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Task statuses and custom To-Do items are stored in `localStorage` (`scope-tracker:v1`). With `BLOB_READ_WRITE_TOKEN` set in Vercel, `/api/tracker-state` syncs statuses, custom To-Dos, and Reports across devices via Vercel Blob.

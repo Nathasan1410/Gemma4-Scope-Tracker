@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Scope Tracker",
-  description: "Simple project tracker (cards + accordion) with instant local persistence.",
+  title: "Oddbranch Board",
+  description: "Internal roadmap, founder To-Do, and TweetCleaner tracker for Oddbranch.",
 };
 
 export default function RootLayout({

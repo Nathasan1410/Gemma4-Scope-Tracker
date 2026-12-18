@@ -2,11 +2,13 @@ import { get, list, put } from "@vercel/blob";
 import { NextRequest, NextResponse } from "next/server";
 import type { TaskStatus } from "@/lib/scope-data";
 import type { Report } from "@/lib/reports";
+import { sanitizeCustomTodos, type CustomTodo } from "@/lib/storage";
 
-const TRACKER_STATE_PREFIX = "swara/tracker-state/";
+const TRACKER_STATE_PREFIX = "scope-tracker/tracker-state/";
 
 type SharedState = {
   taskStatusById: Record<string, TaskStatus>;
+  customTodos: CustomTodo[];
   reports: Report[];
   updatedAt: string;
 };
@@ -29,6 +31,7 @@ async function readCurrentState() {
   const raw = JSON.parse(text) as Partial<SharedState> | null;
   const parsed: SharedState = {
     taskStatusById: raw?.taskStatusById ?? {},
+    customTodos: sanitizeCustomTodos(raw?.customTodos),
     reports: Array.isArray(raw?.reports) ? raw!.reports : [],
     updatedAt: raw?.updatedAt ?? new Date(0).toISOString(),
   };
@@ -61,16 +64,24 @@ export async function POST(request: NextRequest) {
     taskId?: string;
     status?: TaskStatus;
     report?: Report;
+    customTodo?: CustomTodo;
+    deleteCustomTodoId?: string;
   };
 
-  if ((!body.taskId || !body.status) && !body.report) {
-    return NextResponse.json({ error: "Missing task update or report" }, { status: 400 });
+  if (
+    (!body.taskId || !body.status) &&
+    !body.report &&
+    !body.customTodo &&
+    !body.deleteCustomTodoId
+  ) {
+    return NextResponse.json({ error: "Missing tracker update payload" }, { status: 400 });
   }
 
   try {
     const current = await readCurrentState();
     const nowIso = new Date().toISOString();
-    const prevReports = Array.isArray(current?.state.reports) ? current?.state.reports : [];
+    const prevReports = Array.isArray(current?.state.reports) ? current!.state.reports : [];
+    const prevCustomTodos = Array.isArray(current?.state.customTodos) ? current!.state.customTodos : [];
 
     const nextReports = (() => {
       if (!body.report) return prevReports;
@@ -80,11 +91,32 @@ export async function POST(request: NextRequest) {
       return [...next].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     })();
 
+    const nextCustomTodos = (() => {
+      let list = prevCustomTodos;
+      if (body.deleteCustomTodoId) {
+        list = list.filter((t) => t.id !== body.deleteCustomTodoId);
+      }
+      if (body.customTodo) {
+        const sanitized = sanitizeCustomTodos([body.customTodo])[0];
+        if (sanitized) {
+          const exists = list.some((t) => t.id === sanitized.id);
+          list = exists ? list.map((t) => (t.id === sanitized.id ? sanitized : t)) : [sanitized, ...list];
+        }
+      }
+      return list;
+    })();
+
+    const nextStatusMap: Record<string, TaskStatus> = {
+      ...(current?.state.taskStatusById ?? {}),
+      ...(body.taskId && body.status ? { [body.taskId]: body.status } : {}),
+    };
+    if (body.deleteCustomTodoId) {
+      delete nextStatusMap[body.deleteCustomTodoId];
+    }
+
     const nextState: SharedState = {
-      taskStatusById: {
-        ...(current?.state.taskStatusById ?? {}),
-        ...(body.taskId && body.status ? { [body.taskId]: body.status } : {}),
-      },
+      taskStatusById: nextStatusMap,
+      customTodos: nextCustomTodos,
       reports: nextReports,
       updatedAt: nowIso,
     };

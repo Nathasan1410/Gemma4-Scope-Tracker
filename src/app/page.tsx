@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { Section, Task, TaskStatus } from "@/lib/scope-data";
+import type { Priority, Section, Task, TaskStatus } from "@/lib/scope-data";
 import { SECTIONS } from "@/lib/scope-data";
-import { DEV_PHASES } from "@/lib/dev-phases";
-import { loadStoredState, saveStoredState } from "@/lib/storage";
+import { TODO_SECTIONS } from "@/lib/todo-data";
+import {
+  loadStoredState,
+  saveStoredState,
+  sanitizeCustomTodos,
+  type CustomTodo,
+} from "@/lib/storage";
 import type { Report } from "@/lib/reports";
 import { ScopeCard } from "@/components/ScopeCard";
 import { SegmentAccordion } from "@/components/SegmentAccordion";
 import { ProjectBriefAccordion } from "@/components/ProjectBriefAccordion";
 import { MarkdownBlock } from "@/components/MarkdownBlock";
 
-type TrackerTab = "roadmap" | "phases" | "reports" | "changelog" | "resources";
+type TrackerTab = "roadmap" | "todo" | "reports" | "changelog";
 type SyncMode = "loading" | "local" | "shared";
 
 function buildDefaultStatusMap(sections: Section[]) {
@@ -38,29 +43,6 @@ type ChangelogEntry = {
   };
 };
 
-type ResourceItem = {
-  id: string;
-  title: string;
-  subtitle: string;
-};
-
-const RESOURCE_ITEMS: ResourceItem[] = [
-  { id: "brand", title: "Brand Guidelines", subtitle: "Swara naming, tone, messaging, and visual direction." },
-  { id: "project-brief", title: "Project Brief", subtitle: "Short product summary and demo flow." },
-  { id: "prd", title: "PRD", subtitle: "Product requirements doc (bloated, but canonical context)." },
-  { id: "scope", title: "Roadmap Scope", subtitle: "Human-readable mirror of Roadmap Progress tab." },
-  { id: "dev-phases", title: "Dev Phases", subtitle: "Human-readable mirror of Development Phases tab." },
-  { id: "tracker-changelog", title: "Tracker Changelog", subtitle: "History of tracker content changes." },
-  { id: "project-knowledge", title: "Project Knowledge", subtitle: "Decisions, MVP scope, and how this repo works." },
-  { id: "package-strategy", title: "Package Strategy", subtitle: "Package types + MVP share/import vs roadmap robustness." },
-  { id: "special-tracks", title: "Special Tracks", subtitle: "LiteRT primary; Unsloth optional; host-node tracks roadmap." },
-  { id: "technical-depth", title: "Technical Depth", subtitle: "Why this is not just a chatbot; innovation rationale." },
-  { id: "model-runtime", title: "Model Runtime", subtitle: "Model selection, quantization targets, and honest runtime state." },
-  { id: "knowledge-strategy", title: "Knowledge Strategy", subtitle: "Survival pack categories, region priority, survival book." },
-  { id: "glossary", title: "Glossary", subtitle: "Terms: LiteRT, LoRA, quantization, packs, host mode, etc." },
-  { id: "qr-distribution", title: "QR Distribution (Merged)", subtitle: "QR-only + hotspot findings, plus Swara-fit chat snippet sharing format." },
-];
-
 function parseChangelog(md: string): ChangelogEntry[] {
   const lines = md.split(/\r?\n/);
   const entries: ChangelogEntry[] = [];
@@ -70,14 +52,14 @@ function parseChangelog(md: string): ChangelogEntry[] {
 
   const pushCurrent = () => {
     if (!current) return;
-    // derive a one-line summary from the first non-empty bullet across sections
     const first =
       current.sections.added[0] ??
       current.sections.changed[0] ??
       current.sections.removed[0] ??
       current.sections.notes[0] ??
       "";
-    const summary = (current.title && current.title.trim().length > 0 ? current.title.trim() : first.trim()) || "Update";
+    const summary =
+      (current.title && current.title.trim().length > 0 ? current.title.trim() : first.trim()) || "Update";
     current.summary = summary;
     entries.push(current);
   };
@@ -129,27 +111,31 @@ function parseChangelog(md: string): ChangelogEntry[] {
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TrackerTab>("roadmap");
   const [selectedRoadmapId, setSelectedRoadmapId] = useState<string>(SECTIONS[0]?.id ?? "");
-  const [selectedPhaseId, setSelectedPhaseId] = useState<string>(DEV_PHASES[0]?.id ?? "");
+  const [selectedTodoId, setSelectedTodoId] = useState<string>(TODO_SECTIONS[0]?.id ?? "");
+  const [customTodos, setCustomTodos] = useState<CustomTodo[]>([]);
+  const [newTodoTitle, setNewTodoTitle] = useState("");
+  const [newTodoNote, setNewTodoNote] = useState("");
+  const [newTodoPriority, setNewTodoPriority] = useState<Priority>("P0");
   const [reports, setReports] = useState<Report[]>([]);
   const [selectedReportId, setSelectedReportId] = useState<string>("");
   const [reportSaveStatus, setReportSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [changelogEntries, setChangelogEntries] = useState<ChangelogEntry[]>([]);
   const [selectedChangelogId, setSelectedChangelogId] = useState<string>("");
-  const [selectedResourceId, setSelectedResourceId] = useState<string>(RESOURCE_ITEMS[0]?.id ?? "");
-  const [resourceMd, setResourceMd] = useState<string>("");
-  const [resourceLoaded, setResourceLoaded] = useState(false);
-  const [showAllPriorities, setShowAllPriorities] = useState(false);
+  const [showAllPriorities, setShowAllPriorities] = useState(true);
   const [syncMode, setSyncMode] = useState<SyncMode>("loading");
   const [statusById, setStatusById] = useState<Record<string, TaskStatus>>(() =>
-    buildDefaultStatusMap([...SECTIONS, ...DEV_PHASES]),
+    buildDefaultStatusMap([...SECTIONS, ...TODO_SECTIONS]),
   );
 
   useEffect(() => {
     const stored = loadStoredState();
     if (stored) {
-      // Loading persisted client state on mount is a legitimate effect; keep it simple for this personal tracker.
+      // Loading persisted client state on mount is expected for this personal tracker.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatusById((prev) => ({ ...prev, ...stored.taskStatusById }));
+      if (stored.customTodos && stored.customTodos.length > 0) {
+        setCustomTodos(stored.customTodos);
+      }
     }
 
     let cancelled = false;
@@ -161,7 +147,11 @@ export default function Home() {
         });
         const data = (await response.json()) as {
           mode?: "local" | "shared";
-          state?: { taskStatusById?: Record<string, TaskStatus>; reports?: Report[] } | null;
+          state?: {
+            taskStatusById?: Record<string, TaskStatus>;
+            customTodos?: CustomTodo[];
+            reports?: Report[];
+          } | null;
         };
 
         if (cancelled) return;
@@ -169,6 +159,9 @@ export default function Home() {
         setSyncMode(data.mode === "shared" ? "shared" : "local");
         if (data.state?.taskStatusById) {
           setStatusById((prev) => ({ ...prev, ...data.state!.taskStatusById }));
+        }
+        if (Array.isArray(data.state?.customTodos)) {
+          setCustomTodos(sanitizeCustomTodos(data.state!.customTodos));
         }
         if (data.state?.reports) {
           setReports(data.state.reports);
@@ -206,29 +199,12 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (activeTab !== "resources") return;
-    let cancelled = false;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setResourceLoaded(false);
-    (async () => {
-      try {
-        const res = await fetch(`/api/resource?id=${encodeURIComponent(selectedResourceId)}`, { cache: "no-store" });
-        const md = await res.text();
-        if (!cancelled) setResourceMd(md);
-      } catch {
-        if (!cancelled) setResourceMd("");
-      } finally {
-        if (!cancelled) setResourceLoaded(true);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [activeTab, selectedResourceId]);
-
-  useEffect(() => {
-    saveStoredState({ taskStatusById: statusById, updatedAt: new Date().toISOString() });
-  }, [statusById]);
+    saveStoredState({
+      taskStatusById: statusById,
+      customTodos,
+      updatedAt: new Date().toISOString(),
+    });
+  }, [statusById, customTodos]);
 
   useEffect(() => {
     if (syncMode !== "shared") return;
@@ -238,11 +214,18 @@ export default function Home() {
         const response = await fetch("/api/tracker-state", { cache: "no-store" });
         const data = (await response.json()) as {
           mode?: "local" | "shared";
-          state?: { taskStatusById?: Record<string, TaskStatus>; reports?: Report[] } | null;
+          state?: {
+            taskStatusById?: Record<string, TaskStatus>;
+            customTodos?: CustomTodo[];
+            reports?: Report[];
+          } | null;
         };
         if (data.mode !== "shared" || !data.state) return;
         if (data.state.taskStatusById) {
           setStatusById((prev) => ({ ...prev, ...data.state!.taskStatusById }));
+        }
+        if (Array.isArray(data.state.customTodos)) {
+          setCustomTodos(sanitizeCustomTodos(data.state.customTodos));
         }
         if (data.state.reports) {
           setReports(data.state.reports);
@@ -257,10 +240,30 @@ export default function Home() {
     };
   }, [syncMode]);
 
-  const activeSections = activeTab === "roadmap" ? SECTIONS : DEV_PHASES;
-  const selectedSectionId = activeTab === "roadmap" ? selectedRoadmapId : selectedPhaseId;
-  const setSelectedSectionId = activeTab === "roadmap" ? setSelectedRoadmapId : setSelectedPhaseId;
-  const dataFile = activeTab === "roadmap" ? "src/lib/scope-data.ts" : "src/lib/dev-phases.ts";
+  const mergedTodoSections = useMemo<Section[]>(() => {
+    return TODO_SECTIONS.map((section) => {
+      const extras: Task[] = customTodos
+        .filter((t) => t.sectionId === section.id)
+        .map((t) => ({
+          id: t.id,
+          title: t.title,
+          note: t.note,
+          priority: t.priority,
+          defaultStatus: "not_started",
+        }));
+      return {
+        ...section,
+        tasks: [...extras, ...section.tasks],
+      };
+    });
+  }, [customTodos]);
+
+  const customTaskIds = useMemo(() => new Set(customTodos.map((t) => t.id)), [customTodos]);
+
+  const activeSections = activeTab === "roadmap" ? SECTIONS : mergedTodoSections;
+  const selectedSectionId = activeTab === "roadmap" ? selectedRoadmapId : selectedTodoId;
+  const setSelectedSectionId = activeTab === "roadmap" ? setSelectedRoadmapId : setSelectedTodoId;
+  const dataFile = activeTab === "roadmap" ? "src/lib/scope-data.ts" : "src/lib/todo-data.ts";
 
   const selectedSection = useMemo(
     () => activeSections.find((s) => s.id === selectedSectionId) ?? activeSections[0],
@@ -283,11 +286,6 @@ export default function Home() {
       else if (st === "in_progress") inProgress.push(t);
       else notStarted.push(t);
     }
-
-    const sorter = (a: Task, b: Task) => a.title.localeCompare(b.title);
-    notStarted.sort(sorter);
-    inProgress.sort(sorter);
-    done.sort(sorter);
 
     return { notStarted, inProgress, done };
   }, [visibleTasks, statusById]);
@@ -350,6 +348,55 @@ export default function Home() {
       });
   }
 
+  function addCustomTodo(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const trimmedTitle = newTodoTitle.trim();
+    if (!trimmedTitle || !selectedSection) return;
+
+    const todo: CustomTodo = {
+      id: `custom_todo_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+      sectionId: selectedSection.id,
+      title: trimmedTitle,
+      note: newTodoNote.trim(),
+      priority: newTodoPriority,
+      createdAt: new Date().toISOString(),
+    };
+
+    setCustomTodos((prev) => [todo, ...prev]);
+    setStatusById((prev) => ({ ...prev, [todo.id]: "not_started" }));
+    setNewTodoTitle("");
+    setNewTodoNote("");
+
+    if (syncMode !== "shared") return;
+
+    void fetch("/api/tracker-state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ customTodo: todo, taskId: todo.id, status: "not_started" }),
+    }).catch(() => {
+      // Keep local state if shared sync fails.
+    });
+  }
+
+  function deleteCustomTodo(taskId: string) {
+    setCustomTodos((prev) => prev.filter((t) => t.id !== taskId));
+    setStatusById((prev) => {
+      const next = { ...prev };
+      delete next[taskId];
+      return next;
+    });
+
+    if (syncMode !== "shared") return;
+
+    void fetch("/api/tracker-state", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deleteCustomTodoId: taskId }),
+    }).catch(() => {
+      // Keep local state if shared sync fails.
+    });
+  }
+
   function createNewReport() {
     const iso = new Date().toISOString();
     const date = iso.slice(0, 10);
@@ -379,14 +426,26 @@ export default function Home() {
     if (nextReport) pushReportToShared(nextReport);
   }
 
+  const showPriorityFilter = activeTab === "roadmap" || activeTab === "todo";
+
   return (
     <div className="min-h-dvh bg-[radial-gradient(1200px_600px_at_20%_-10%,#f4f4f5,transparent),radial-gradient(900px_500px_at_90%_0%,#e4e4e7,transparent),linear-gradient(to_bottom,#fafafa,#f4f4f5)]">
       <div className="mx-auto flex h-dvh w-full max-w-6xl flex-col px-4 py-8">
         <header className="flex shrink-0 flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Scope Tracker</h1>
-              <p className="mt-1 text-sm text-zinc-600">Roadmap and dev phases in one persistent tracker.</p>
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f2ff37] text-xs font-extrabold tracking-tight text-[#111111] shadow-xs ring-1 ring-black/10"
+              >
+                [ob.]
+              </span>
+              <div>
+                <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">Oddbranch Board</h1>
+                <p className="mt-0.5 text-sm text-zinc-600">
+                  Studio roadmap, personal To-Do, and TweetCleaner tracker.
+                </p>
+              </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex h-9 rounded-full border border-zinc-200 bg-white p-0.5">
@@ -403,14 +462,14 @@ export default function Home() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setActiveTab("phases")}
+                  onClick={() => setActiveTab("todo")}
                   className={[
                     "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "phases" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    activeTab === "todo" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
                   ].join(" ")}
-                  aria-pressed={activeTab === "phases"}
+                  aria-pressed={activeTab === "todo"}
                 >
-                  Phases
+                  To-Do
                 </button>
                 <button
                   type="button"
@@ -434,31 +493,22 @@ export default function Home() {
                 >
                   Changelog
                 </button>
+              </div>
+              {showPriorityFilter ? (
                 <button
                   type="button"
-                  onClick={() => setActiveTab("resources")}
+                  onClick={() => setShowAllPriorities((v) => !v)}
                   className={[
-                    "h-8 rounded-full px-3 text-xs font-semibold transition",
-                    activeTab === "resources" ? "bg-zinc-900 text-white" : "text-zinc-600 hover:bg-zinc-50",
+                    "h-9 rounded-full border px-3 text-xs font-semibold transition",
+                    showAllPriorities
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50",
                   ].join(" ")}
-                  aria-pressed={activeTab === "resources"}
+                  aria-pressed={showAllPriorities}
                 >
-                  Resource
+                  {showAllPriorities ? "Showing: All (P0–P2)" : "Focus: P0 only"}
                 </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowAllPriorities((v) => !v)}
-                className={[
-                  "h-9 rounded-full border px-3 text-xs font-semibold transition",
-                  showAllPriorities
-                    ? "border-zinc-900 bg-zinc-900 text-white"
-                    : "border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50",
-                ].join(" ")}
-                aria-pressed={showAllPriorities}
-              >
-                {showAllPriorities ? "Showing: P0+P1+P2" : "Showing: P0 only"}
-              </button>
+              ) : null}
               <span className="inline-flex h-9 items-center rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-700">
                 {syncMode === "loading" ? "Sync: checking" : syncMode === "shared" ? "Sync: shared" : "Sync: local"}
               </span>
@@ -501,24 +551,6 @@ export default function Home() {
                       ))}
                     </div>
                   )
-                ) : activeTab === "resources" ? (
-                  <div className="grid gap-3">
-                    {RESOURCE_ITEMS.map((r) => (
-                      <button
-                        key={r.id}
-                        type="button"
-                        onClick={() => setSelectedResourceId(r.id)}
-                        className={[
-                          "w-full rounded-2xl border p-4 text-left transition",
-                          "bg-white hover:bg-zinc-50",
-                          r.id === selectedResourceId ? "border-zinc-900 ring-2 ring-zinc-900/10" : "border-zinc-200",
-                        ].join(" ")}
-                      >
-                        <div className="text-sm font-semibold text-zinc-900">{r.title}</div>
-                        <div className="mt-1 text-xs leading-5 text-zinc-600">{r.subtitle}</div>
-                      </button>
-                    ))}
-                  </div>
                 ) : activeTab === "reports" ? (
                   <div className="grid gap-3">
                     <div className="flex items-center justify-between gap-3 px-1">
@@ -641,42 +673,6 @@ export default function Home() {
                     </>
                   );
                 })()
-              ) : activeTab === "resources" ? (
-                <>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="text-lg font-semibold text-zinc-900">
-                        {RESOURCE_ITEMS.find((r) => r.id === selectedResourceId)?.title ?? "Resource"}
-                      </div>
-                      <div className="mt-1 text-sm text-zinc-600">
-                        {RESOURCE_ITEMS.find((r) => r.id === selectedResourceId)?.subtitle ?? ""}
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(resourceMd);
-                        } catch {
-                          // ignore
-                        }
-                      }}
-                      className="h-9 shrink-0 rounded-full border border-zinc-200 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-50"
-                    >
-                      Copy page
-                    </button>
-                  </div>
-
-                  <div className="mt-5 rounded-2xl border border-zinc-200 bg-white p-4">
-                    {!resourceLoaded ? (
-                      <div className="text-xs text-zinc-500">Loading…</div>
-                    ) : resourceMd.trim().length === 0 ? (
-                      <div className="text-sm text-zinc-600">Empty.</div>
-                    ) : (
-                      <MarkdownBlock md={resourceMd} />
-                    )}
-                  </div>
-                </>
               ) : activeTab === "reports" ? (
                 (() => {
                   const report = reports.find((r) => r.id === selectedReportId) ?? reports[0];
@@ -695,7 +691,7 @@ export default function Home() {
                         ? "Synced"
                         : reportSaveStatus === "error"
                           ? "Sync failed"
-                          : "Not synced";
+                          : "Local";
 
                   return (
                     <>
@@ -774,15 +770,63 @@ export default function Home() {
                   </div>
 
                   <div className="mt-5 grid gap-3">
-                    <ProjectBriefAccordion />
+                    {activeTab === "roadmap" ? <ProjectBriefAccordion title="Oddbranch brief" /> : null}
+
+                    {activeTab === "todo" ? (
+                      <form
+                        onSubmit={addCustomTodo}
+                        className="rounded-2xl border border-zinc-200 bg-white p-3.5"
+                      >
+                        <div className="flex flex-col gap-2 sm:flex-row">
+                          <input
+                            type="text"
+                            value={newTodoTitle}
+                            onChange={(e) => setNewTodoTitle(e.target.value)}
+                            placeholder={`Add a quick to-do to "${selectedSection.title}"…`}
+                            className="h-9 flex-1 rounded-xl border border-zinc-200 bg-zinc-50 px-3 text-xs font-medium text-zinc-900 outline-none focus:border-zinc-900 focus:bg-white"
+                          />
+                          <div className="flex items-center gap-2">
+                            <select
+                              aria-label="Priority"
+                              value={newTodoPriority}
+                              onChange={(e) => setNewTodoPriority(e.target.value as Priority)}
+                              className="h-9 rounded-xl border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-900 outline-none focus:border-zinc-900"
+                            >
+                              <option value="P0">P0</option>
+                              <option value="P1">P1</option>
+                              <option value="P2">P2</option>
+                            </select>
+                            <button
+                              type="submit"
+                              disabled={!newTodoTitle.trim()}
+                              className="h-9 shrink-0 rounded-xl bg-zinc-900 px-4 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                              + Add
+                            </button>
+                          </div>
+                        </div>
+                        {newTodoTitle.trim().length > 0 ? (
+                          <input
+                            type="text"
+                            value={newTodoNote}
+                            onChange={(e) => setNewTodoNote(e.target.value)}
+                            placeholder="Optional short note or link…"
+                            className="mt-2 h-8 w-full rounded-lg border border-zinc-200 bg-white px-3 text-xs text-zinc-700 outline-none focus:border-zinc-900"
+                          />
+                        ) : null}
+                      </form>
+                    ) : null}
+
                     <SegmentAccordion
                       title="Not done yet"
                       status="not_started"
                       tasks={tasksByStatus.notStarted}
                       contextTitle={selectedSection.title}
                       statusById={statusById}
+                      customTaskIds={customTaskIds}
                       defaultOpen
                       onChangeTaskStatus={updateTaskStatus}
+                      onDeleteCustomTask={deleteCustomTodo}
                     />
                     <SegmentAccordion
                       title="On progress"
@@ -790,7 +834,10 @@ export default function Home() {
                       tasks={tasksByStatus.inProgress}
                       contextTitle={selectedSection.title}
                       statusById={statusById}
+                      customTaskIds={customTaskIds}
+                      defaultOpen={activeTab === "todo"}
                       onChangeTaskStatus={updateTaskStatus}
+                      onDeleteCustomTask={deleteCustomTodo}
                     />
                     <SegmentAccordion
                       title="Completed"
@@ -798,12 +845,13 @@ export default function Home() {
                       tasks={tasksByStatus.done}
                       contextTitle={selectedSection.title}
                       statusById={statusById}
+                      customTaskIds={customTaskIds}
                       onChangeTaskStatus={updateTaskStatus}
+                      onDeleteCustomTask={deleteCustomTodo}
                     />
                   </div>
                 </>
               )}
-
             </div>
           </section>
         </main>

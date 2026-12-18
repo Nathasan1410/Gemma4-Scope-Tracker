@@ -1,52 +1,31 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Oddbranch Board — AI Agent Master Guide
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Repo root: `C:\Dev\oddbranch-scopetracker\repo` (deployed at `https://oddbranch-board.vercel.app/`).  
+Stack: **Next.js 16 (App Router) + React 19 + Tailwind CSS v4 + Vercel Blob**.  
+Always check `node_modules/next/dist/docs/` before modifying Next.js-specific APIs.
 
-# Scope Tracker (Project Instructions)
+---
 
-Repo root: `C:\Nael-Hackathon\Scope-Tracker`
+## Quick Routing Table (Read the Matching Guide Before Editing)
 
-## What This App Is
+| What the Founder Asked You to Update | Primary File to Edit | Read This Guide First |
+|---|---|---|
+| **Roadmap** (tracks, studio/TweetCleaner milestones, priorities, task briefs) | `src/lib/scope-data.ts` (`SECTIONS`) | `docs/guides/ROADMAP_GUIDE.md` |
+| **Founder To-Do** (personal daily/weekly checklist buckets & tasks) | `src/lib/todo-data.ts` (`TODO_SECTIONS`) | `docs/guides/TODO_GUIDE.md` |
+| **Changelog** (log what changed on the board — required after Roadmap/To-Do edits) | `TRACKER_CHANGELOG.md` | `docs/guides/REPORTS_AND_CHANGELOG_GUIDE.md` |
+| **Reports** (markdown progress reports synced via Vercel Blob) | Live UI / `/api/tracker-state` (`reports[]`) | `docs/guides/REPORTS_AND_CHANGELOG_GUIDE.md` |
+| **Oddbranch Brief** (top accordion summary on Roadmap tab) | `public/brief.md` | `docs/guides/BRIEF_GUIDE.md` |
+| **Data & Persistence Layer** (types, localStorage, custom To-Dos) | `src/lib/*` | `src/lib/GUIDE.md` |
+| **UI Components & Layout** (cards, accordions, pills, header) | `src/components/*` & `src/app/page.tsx` | `src/components/GUIDE.md` |
+| **API & Vercel Blob Sync** (shared state snapshots, changelog feed) | `src/app/api/*` | `src/app/api/GUIDE.md` |
 
-Single-page project tracker:
+---
 
-- Tab 1: **Roadmap Progress** sourced from `src/lib/scope-data.ts`
-- Tab 2: **Development Phases** sourced from `src/lib/dev-phases.ts`
-- Each tab shows section cards + segmented accordion (Not done yet / On progress / Completed)
-- Each task has a status dropdown that auto-saves instantly (no save button)
+## Non-Negotiable Rules for Every AI Agent
 
-## Where To Edit Data
-
-- Roadmap tab data: `src/lib/scope-data.ts`
-  - Edit `export const SECTIONS` to add/remove roadmap sections and tasks.
-  - Per-task detail markdown: set `task.briefMd` (optional) on each task.
-  - If `briefMd` is missing, the UI generates a default PRD-aware brief from task title, note, priority, and section.
-  - Human-readable mirror: `SCOPE.md` (optional, keep in sync).
-- Development Phases tab data: `src/lib/dev-phases.ts`
-  - Edit `export const DEV_PHASES` to add/remove phase sections and tasks.
-  - Per-task detail markdown: set `task.briefMd` (optional) on each task.
-  - If `briefMd` is missing, the UI generates a default PRD-aware brief from task title, note, priority, and phase.
-  - Human-readable mirror: `DEV_PHASES.md` (optional, keep in sync).
-- Keep every `task.id` stable across both files; local persistence keys use task ids.
-- When roadmap or phase content changes, update `TRACKER_CHANGELOG.md` with the added/removed/moved tasks.
-
-## Project Brief Markdown
-
-- Edit `public/brief.md`
-  - This renders inside the "Project brief" dropdown accordion.
-  - Images in markdown should reference files in `public/` via absolute paths, e.g. `![Alt](/my-image.png)`.
-
-## Persistence
-
-- Stored in browser `localStorage` under key `scope-tracker:v1` (see `src/lib/storage.ts`).
-- If you rename task ids, users will "lose" status for those tasks (because keys changed).
-- When `BLOB_READ_WRITE_TOKEN` is present in the deployed Vercel project, `/api/tracker-state` enables shared state across devices using Vercel Blob snapshots.
-
-## Barebone / Empty Version
-
-If you want a version with no scope data yet:
-
-- Template file: `src/lib/scope-data.empty.ts`
-- Use it by either copying it over `src/lib/scope-data.ts`, or changing the import in `src/app/page.tsx` to `@/lib/scope-data.empty`.
+1. **Never rename or reuse existing `task.id` values.** `localStorage` (`scope-tracker:v1`) and Vercel Blob snapshots map task completion statuses by `task.id`. Renaming an ID wipes the founder's saved status.
+2. **Never re-add the `Resources` tab or `/api/resource`.** It was intentionally removed to keep the board fast and bloat-free.
+3. **Keep 4 tabs only:** `Roadmap` | `To-Do` | `Reports` | `Changelog`.
+4. **Always update `TRACKER_CHANGELOG.md`** whenever you add, remove, or significantly change tasks/sections in `scope-data.ts` or `todo-data.ts`.
+5. **Respect Oddbranch brand consistency:** 1-word brand **`Oddbranch`** (never `Oddbranch Studio` in UI), primary email **`hello@oddbranch.xyz`**, brand badge **`[ob.]`** (`#f2ff37` on `#111111`).
+6. **Verify before finishing:** Run `npm run build` and `npm run lint` inside `C:\Dev\oddbranch-scopetracker\repo` after code/data edits.

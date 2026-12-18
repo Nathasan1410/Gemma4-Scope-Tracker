@@ -1,40 +1,23 @@
 # Tracker Changelog
 
-This file tracks changes to the tracker content and tracker behavior over time.
+This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
-Use this especially when:
-
-- adding a new section
-- removing a section
-- adding a task
-- removing a task
-- moving a task between roadmap and phases
-- changing task meaning in a way that affects planning
-
-## 2026-05-06
+## 2026-12-18 Oddbranch & TweetCleaner Board Setup
 
 ### Added
 
-- Initial roadmap tracker based on the emergency app PRD.
-- `Roadmap Progress` tab backed by `src/lib/scope-data.ts`.
-- `Development Phases` tab backed by `src/lib/dev-phases.ts`.
-- Per-task brief accordion with Markdown support.
-- Generated fallback brief for every task when `briefMd` is not provided.
-- Shared sync mode design using `/api/tracker-state` with Vercel Blob as the shared store.
-- `DEV_PHASES.md` as the human-readable mirror for the phase tab.
-- `BRAND_GUIDELINES.md` for the Swara brand direction.
+- Populated Roadmap with 5 real Oddbranch tracks: Oddbranch Website, Tier-1 Demo Prototypes (Harbour Dental, APEXWERK Auto, Atlas, Kinetica), TweetCleaner, Outreach & First $1,000, and Ops/Finance/Hardware.
+- Replaced legacy Development Phases with Founder To-Do (`src/lib/todo-data.ts`) organized into Do Today (Manual P0), Website & Prototypes, TweetCleaner To-Do, and Outreach & Founder Admin.
+- Added inline Quick Add & Delete support for personal custom To-Do items with instant localStorage + Vercel Blob sync.
+- Filled `public/brief.md` with Oddbranch's live studio & TweetCleaner command brief and added `[ob.]` brand badge in the header.
+- Added per-segment and per-folder AI agent maintenance guides (`AGENTS.md`, `docs/guides/*`, and local `GUIDE.md` signposts in `src/lib`, `src/components`, `src/app/api`, and `public`).
 
 ### Changed
 
-- Tracker layout changed from one flat scope view into two planning views:
-  - feature roadmap
-  - execution phases
-- Project-level brief support was added through `public/brief.md`.
-- Task rows now support both short note and expandable implementation brief.
+- Default priority filter now shows `All (P0–P2)` on load with 1-click toggle to `Focus: P0 only`.
+- Preserved exact order of tasks inside each accordion instead of forcing alphabetical re-sorting.
 
-### Notes
+### Removed
 
-- Roadmap data remains the source of truth for feature scope.
-- Development phase data is the source of truth for step-by-step execution order.
-- Shared sync requires Vercel Blob configuration in the deployed project before it works across devices.
-
+- Removed the `Resources` tab and `/api/resource` route to eliminate clutter and bloat.
+- Removed unused `src/lib/dev-phases.ts`.

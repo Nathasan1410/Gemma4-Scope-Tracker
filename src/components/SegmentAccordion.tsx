@@ -11,16 +11,20 @@ export function SegmentAccordion({
   tasks,
   contextTitle,
   statusById,
+  customTaskIds,
   defaultOpen,
   onChangeTaskStatus,
+  onDeleteCustomTask,
 }: {
   title: string;
   status: TaskStatus;
   tasks: Task[];
   contextTitle: string;
   statusById: Record<string, TaskStatus>;
+  customTaskIds?: Set<string>;
   defaultOpen?: boolean;
   onChangeTaskStatus: (taskId: string, next: TaskStatus) => void;
+  onDeleteCustomTask?: (taskId: string) => void;
 }) {
   const [open, setOpen] = useState<boolean>(() => Boolean(defaultOpen));
 
@@ -46,15 +50,20 @@ export function SegmentAccordion({
                 No tasks.
               </div>
             ) : (
-              tasks.map((t) => (
-              <TaskRow
-                key={t.id}
-                task={t}
-                contextTitle={contextTitle}
-                status={statusById[t.id] ?? "not_started"}
-                onChangeStatus={(next) => onChangeTaskStatus(t.id, next)}
-              />
-              ))
+              tasks.map((t) => {
+                const isCustom = Boolean(customTaskIds?.has(t.id));
+                return (
+                  <TaskRow
+                    key={t.id}
+                    task={t}
+                    contextTitle={contextTitle}
+                    status={statusById[t.id] ?? "not_started"}
+                    isCustom={isCustom}
+                    onChangeStatus={(next) => onChangeTaskStatus(t.id, next)}
+                    onDelete={isCustom && onDeleteCustomTask ? () => onDeleteCustomTask(t.id) : undefined}
+                  />
+                );
+              })
             )}
           </div>
         </div>

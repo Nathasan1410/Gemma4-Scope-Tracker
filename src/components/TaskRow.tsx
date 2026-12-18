@@ -14,12 +14,16 @@ export function TaskRow({
   task,
   contextTitle,
   status,
+  isCustom,
   onChangeStatus,
+  onDelete,
 }: {
   task: Task;
   contextTitle: string;
   status: TaskStatus;
+  isCustom?: boolean;
   onChangeStatus: (next: TaskStatus) => void;
+  onDelete?: () => void;
 }) {
   const muted = task.priority === "CUT";
   const [openBrief, setOpenBrief] = useState(false);
@@ -39,13 +43,20 @@ export function TaskRow({
               {task.title}
             </div>
             <PriorityPill value={task.priority} />
+            {isCustom ? (
+              <span className="inline-flex items-center rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[10px] font-semibold text-zinc-600">
+                Custom
+              </span>
+            ) : null}
           </div>
-          <div className={["mt-1 text-xs leading-5", muted ? "text-zinc-500" : "text-zinc-600"].join(" ")}>
-            {task.note}
-          </div>
+          {task.note ? (
+            <div className={["mt-1 text-xs leading-5", muted ? "text-zinc-500" : "text-zinc-600"].join(" ")}>
+              {task.note}
+            </div>
+          ) : null}
         </div>
 
-        <div className="shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5">
           <label className="sr-only" htmlFor={`status-${task.id}`}>
             Status
           </label>
@@ -59,6 +70,16 @@ export function TaskRow({
             <option value="in_progress">{STATUS_LABEL.in_progress}</option>
             <option value="done">{STATUS_LABEL.done}</option>
           </select>
+          {isCustom && onDelete ? (
+            <button
+              type="button"
+              onClick={onDelete}
+              aria-label={`Delete ${task.title}`}
+              className="h-9 rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-semibold text-zinc-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+            >
+              ×
+            </button>
+          ) : null}
         </div>
       </div>
 

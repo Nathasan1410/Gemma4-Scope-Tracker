@@ -16,10 +16,20 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-web3forms-key",
-        title: "Switch Web3Forms recipient to hello@oddbranch.xyz & test oddbranch.xyz/#contact",
-        note: "Key is already wired in Vercel & deployed live on oddbranch.xyz (browser-side Web3Forms). Open Web3Forms Dashboard → Oddbranch → switch recipient from Gmail to hello@oddbranch.xyz, then submit 1 live test brief in Chrome.",
+        title: "Verify hello@oddbranch.xyz in Web3Forms & test oddbranch.xyz/#contact",
+        note: "Key is live on oddbranch.xyz; once Zoho DNS is green, click Resend Link for hello@oddbranch.xyz in Web3Forms, switch form recipient, and send 1 Chrome test.",
         priority: "P0",
         defaultStatus: "in_progress",
+        briefMd: `### Already Done (Zero Code Left)
+- Form \`Oddbranch\` created on Web3Forms (\`oddbranch.xyz\`) and \`hello@oddbranch.xyz\` added under **Linked Emails**.
+- \`NEXT_PUBLIC_WEB3FORMS_KEY\` + \`WEB3FORMS_ACCESS_KEY\` set in Vercel Production and deployed live to \`oddbranch.xyz\`.
+
+### Remaining Steps (Do Right After Zoho MX/DNS Is Green)
+1. Open \`https://app.web3forms.com/account/emails\`.
+2. Next to \`hello@oddbranch.xyz\` (\`unverified\`), click **Resend Link**.
+3. Open Zoho Mail Inbox (\`hello@oddbranch.xyz\` alias on \`nathanael@oddbranch.xyz\`) and click the Web3Forms verification link.
+4. Back in Web3Forms, click **Oddbranch → Settings** (left sidebar) and change **Recipient Email** from \`nthnael.san1410@gmail.com\` → \`hello@oddbranch.xyz\`, then **Save**.
+5. Open \`https://oddbranch.xyz/#contact\` in Chrome, submit 1 short test brief, and confirm it lands in Zoho Inbox (not Spam).`,
       },
       {
         id: "todo-cf-plugin-signin",

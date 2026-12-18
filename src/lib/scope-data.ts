@@ -60,10 +60,10 @@ export const SECTIONS: Section[] = [
       {
         id: "ob-web-api-brief-env",
         title: "Wire oddbranch.xyz/#contact to hello@oddbranch.xyz via Web3Forms",
-        note: "NEXT_PUBLIC_WEB3FORMS_KEY + WEB3FORMS_ACCESS_KEY set in Vercel and browser-side Web3Forms submission deployed live; switch Web3Forms recipient to hello@oddbranch.xyz and send 1 browser test.",
+        note: "NEXT_PUBLIC_WEB3FORMS_KEY + WEB3FORMS_ACCESS_KEY live on oddbranch.xyz, hello@oddbranch.xyz verified in Web3Forms, and live Chrome test landed cleanly in Zoho Inbox.",
         priority: "P0",
-        defaultStatus: "in_progress",
-        briefMd: `### Done\n- Added \`NEXT_PUBLIC_WEB3FORMS_KEY\` & \`WEB3FORMS_ACCESS_KEY\` in Vercel Production.\n- Updated \`ProjectBriefSection.tsx\` to use Web3Forms official browser-side POST (avoids Cloudflare 403 on Vercel server IPs) with \`/api/brief\` fallback, and redeployed live.\n### Remaining (2 min)\n1. In Web3Forms Dashboard (\`Oddbranch\` form settings), switch recipient email from \`nthnael.san1410@gmail.com\` → \`hello@oddbranch.xyz\`.\n2. Submit 1 real test brief from your browser on \`https://oddbranch.xyz/#contact\` and confirm inbox delivery.`,
+        defaultStatus: "done",
+        briefMd: `### Verified Live End-to-End\n- \`NEXT_PUBLIC_WEB3FORMS_KEY\` + \`WEB3FORMS_ACCESS_KEY\` configured in Vercel Production.\n- \`ProjectBriefSection.tsx\` wired to Web3Forms official browser-side POST (with \`/api/brief\` fallback).\n- Verified \`hello@oddbranch.xyz\` in Web3Forms, switched form recipient, and confirmed live test submission (\`[Oddbranch brief] Founding sprint ($450 – $950)\`) delivered straight into Zoho Inbox (not Spam).`,
       },
       {
         id: "ob-web-bing-webmaster",

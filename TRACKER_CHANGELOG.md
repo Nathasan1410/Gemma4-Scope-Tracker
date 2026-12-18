@@ -22,6 +22,7 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 
 - Marked `ob-web-consumer-copy` as completed (`defaultStatus: "done"`) after Phase 1–4 consumer copywriting overhaul, Yogyakarta (GMT+7) sync, on-site AEO Entity Disambiguation, permanent `oddbranch-copywriting` skill, and green `pnpm build`.
 - Marked `ob-web-v10-antislop` and `todo-writing-agent-pass` as completed (`defaultStatus: "done"`) after removing all in-repo `/demos/*` slop, restoring `studio-hero.jpg` + Playtime 60fps & Swara 1080p videos, and verifying live `oddbranch.xyz` HTTP 200.
+- Marked `todo-cf-plugin-signin` as completed (`defaultStatus: "done"`) after Cloudflare MCP OAuth sign-in was verified live via `whoami`.
 - Pivoted `tier1-prototypes` track and `todo-web-swarm` / `todo-aeo-youtube-demos` from in-repo `/demos/*` routes to standalone Cloudflare Pages (`*.pages.dev`), updating `proto-harbour-dental` and `todo-launch-swarm-v11` to track live `marlow-dental.pages.dev` v1 and its v2 upgrade from the 10-site full-page REA dissection.
 - Updated `todo-writing-agent-pass` in place to reflect the remaining founder step: passing the Writing Agent handoff report to Dev Agent and spot-checking live copy after deploy.
 - Synced `tweetcleaner` roadmap track focus to live `v2.6.1` (14 languages, 100 free lifetime + $19.99 Early Bird LTD).

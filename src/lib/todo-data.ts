@@ -24,9 +24,9 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-cf-plugin-signin",
         title: "Restart agy & sign in to Cloudflare MCP via /plugin",
-        note: "Official Cloudflare plugin is installed; restart agy, open /plugin → expand cloudflare → Sign in (and decide if you also want optional cf CLI installed).",
+        note: "Signed in and verified live via Cloudflare MCP whoami (cloudflare_cloudflare tools active).",
         priority: "P0",
-        defaultStatus: "not_started",
+        defaultStatus: "done",
       },
     ],
   },

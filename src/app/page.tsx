@@ -10,7 +10,7 @@ import {
   sanitizeCustomTodos,
   type CustomTodo,
 } from "@/lib/storage";
-import type { Report } from "@/lib/reports";
+import { mergeReports, SEED_REPORTS, type Report } from "@/lib/reports";
 import { ScopeCard } from "@/components/ScopeCard";
 import { SegmentAccordion } from "@/components/SegmentAccordion";
 import { ProjectBriefAccordion } from "@/components/ProjectBriefAccordion";
@@ -118,8 +118,8 @@ export default function Home() {
   const [newTodoTitle, setNewTodoTitle] = useState("");
   const [newTodoNote, setNewTodoNote] = useState("");
   const [newTodoPriority, setNewTodoPriority] = useState<Priority>("P0");
-  const [reports, setReports] = useState<Report[]>([]);
-  const [selectedReportId, setSelectedReportId] = useState<string>("");
+  const [reports, setReports] = useState<Report[]>(() => SEED_REPORTS);
+  const [selectedReportId, setSelectedReportId] = useState<string>(SEED_REPORTS[0]?.id ?? "");
   const [reportSaveStatus, setReportSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [changelogEntries, setChangelogEntries] = useState<ChangelogEntry[]>([]);
   const [selectedChangelogId, setSelectedChangelogId] = useState<string>("");
@@ -193,8 +193,9 @@ export default function Home() {
           setCustomTodos(sanitizeCustomTodos(data.state!.customTodos));
         }
         if (data.state?.reports) {
-          setReports(data.state.reports);
-          setSelectedReportId((prev) => prev || data.state!.reports?.[0]?.id || "");
+          const merged = mergeReports(data.state.reports, SEED_REPORTS);
+          setReports(merged);
+          setSelectedReportId((prev) => prev || merged[0]?.id || "");
         }
       } catch {
         if (!cancelled) setSyncMode("local");
@@ -257,7 +258,7 @@ export default function Home() {
           setCustomTodos(sanitizeCustomTodos(data.state.customTodos));
         }
         if (data.state.reports) {
-          setReports(data.state.reports);
+          setReports(mergeReports(data.state.reports, SEED_REPORTS));
         }
       } catch {
         // Keep current local state if the shared refresh fails.
@@ -341,7 +342,7 @@ export default function Home() {
           setStatusById((prev) => ({ ...prev, ...data.state!.taskStatusById }));
         }
         if (data.state.reports) {
-          setReports(data.state.reports);
+          setReports(mergeReports(data.state.reports, SEED_REPORTS));
         }
         setReportSaveStatus("saved");
       })

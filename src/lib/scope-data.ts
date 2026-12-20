@@ -105,10 +105,10 @@ export const SECTIONS: Section[] = [
       {
         id: "proto-harbour-dental",
         title: "Prototype #1: Marlow Dental (marlow-dental.pages.dev)",
-        note: "v2.1 LIVE on classic Cloudflare Pages: 1.13 MB 3-clip cinema dentist hero video, transparent-to-slide-down white header (zero scroll outline), RTL marquee, 0ms preloaded tab/story switching, Before/After drag slider, 3D scan proof, Wally comparison, dual CTA.",
+        note: "v3 QUIET LUXURY LIVE on classic Cloudflare Pages: cut from 15 sections / 12 CTAs -> 8 calm sections / 3 CTA moments (Header, Hero, Closing), mathematically centered MARLOW grid header, crisp 1080p 30fps CRF-18 dentist video hero, RTL marquee, 0ms preloaded tab/story switching.",
         priority: "P0",
         defaultStatus: "done",
-        briefMd: `### Status — Marlow Dental v2.1 Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v2.1:** 13.4s 1.13 MB 3-clip ambient dentist studio background video (\`Mixkit\` free commercial license, warm film grade + instant poster), transparent top-of-hero header + smooth top-to-bottom slide-down white sticky header on scroll (zero outline/border glitch), seamless right-to-left marquee, pre-mounted & decoded treatment/story images for 0ms tab switches, interactive Before/After drag slider, numbered services + 3D scan proof, Wally comparison column, giant pull-quote, dual In-Clinic/Video CTA, and monumental footer.`,
+        briefMd: `### Status — Marlow Dental v3 (Quiet Luxury) Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v3:** Audited 10 Tier-1 NYC/London clinics & trimmed pushy Wally-style funnel from **15 sections / 12 CTAs → 8 calm sections / 3 booking moments** (Header, Hero, Closing). Mathematically centered \`MARLOW\` wordmark (\`md:grid-cols-3\`), crisp \`1920x1080 30fps\` CRF-18 (4.7 Mbps) 3-clip studio video hero, transparent-to-slide-down white sticky header (zero scroll outline), RTL marquee, 0ms preloaded Treatments & Smile Stories, Before/After drag slider, calm Written Fees sheet (no comparison table), Studios + 5 FAQs, single graceful Closing Invitation, and monumental footer.`,
       },
       {
         id: "proto-apexwerk-auto",

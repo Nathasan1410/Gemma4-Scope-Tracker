@@ -6,7 +6,7 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 
 ### Changed
 
-- Marked `proto-harbour-dental` as completed (`defaultStatus: "done"`) after deploying Marlow Dental v2.1 live to `https://marlow-dental.pages.dev` with a 13.4s 1.13 MB 3-clip real dentist studio hero background video (`Mixkit` free commercial), transparent hero header with smooth top-to-bottom slide-down white sticky header on scroll (zero outline), seamless right-to-left marquee, pre-mounted & decoded 0ms `#treatments`/`#results` image switching, interactive Before/After drag slider, Rüh-style Smile Stories, numbered clinical services + 3D scan proof, Wally comparison, giant pull-quote, dual CTA, and monumental footer.
+- Upgraded `proto-harbour-dental` to **Marlow Dental v3 (Quiet Luxury)** live on `https://marlow-dental.pages.dev` based on a full 10-site Tier-1 section & CTA audit: cut from 15 sections / 12 pushy CTAs down to **8 calm editorial sections & 3 booking moments** (Header, Hero, Closing), fixed header centering via true 3-column CSS Grid (`md:grid-cols-3`), upgraded Hero video to sharp `1920x1080 30fps` CRF-18 (`4.7 Mbps`, `+faststart`), kept smooth slide-down borderless sticky header, RTL marquee, 0ms preloaded Treatments & Smile Stories, and calm Written Fees sheet.
 - Updated `todo-launch-swarm-v11` to inspect live Marlow Dental v2 and greenlight Prototype #2 (`APEXWERK Auto` on `apexwerk-auto.pages.dev`).
 
 ## 2026-12-19 Web3Forms Live Lead Capture

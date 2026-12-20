@@ -105,10 +105,10 @@ export const SECTIONS: Section[] = [
       {
         id: "proto-harbour-dental",
         title: "Prototype #1: Marlow Dental (marlow-dental.pages.dev)",
-        note: "v2 LIVE on classic Cloudflare Pages: LTR marquee, borderless header (zero scroll outline), preloaded 0ms tab/story switching, Before/After drag slider, 3D scan consult proof, Wally comparison, dual In-Clinic/Video CTA, monumental footer.",
+        note: "v2.1 LIVE on classic Cloudflare Pages: 1.13 MB 3-clip cinema dentist hero video, transparent-to-slide-down white header (zero scroll outline), RTL marquee, 0ms preloaded tab/story switching, Before/After drag slider, 3D scan proof, Wally comparison, dual CTA.",
         priority: "P0",
         defaultStatus: "done",
-        briefMd: `### Status — Marlow Dental v2 Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v2:** Seamless left-to-right marquee (\`kiri ke kanan\`), clean fixed-height borderless header (zero scroll outline), pre-mounted & decoded treatment/story images for 0ms tab switches, interactive Before/After drag slider + Rüh-style Smile Stories, numbered clinical services + 3D scan photo, Wally sage-highlighted comparison column, giant forest pull-quote, dual In-Clinic vs Free Video Consult CTA, and monumental full-width \`MARLOW\` footer.`,
+        briefMd: `### Status — Marlow Dental v2.1 Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v2.1:** 13.4s 1.13 MB 3-clip ambient dentist studio background video (\`Mixkit\` free commercial license, warm film grade + instant poster), transparent top-of-hero header + smooth top-to-bottom slide-down white sticky header on scroll (zero outline/border glitch), seamless right-to-left marquee, pre-mounted & decoded treatment/story images for 0ms tab switches, interactive Before/After drag slider, numbered services + 3D scan proof, Wally comparison column, giant pull-quote, dual In-Clinic/Video CTA, and monumental footer.`,
       },
       {
         id: "proto-apexwerk-auto",

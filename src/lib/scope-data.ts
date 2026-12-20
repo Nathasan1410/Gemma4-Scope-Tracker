@@ -105,10 +105,10 @@ export const SECTIONS: Section[] = [
       {
         id: "proto-harbour-dental",
         title: "Prototype #1: Marlow Dental (marlow-dental.pages.dev)",
-        note: "v3 QUIET LUXURY LIVE on classic Cloudflare Pages: cut from 15 sections / 12 CTAs -> 8 calm sections / 3 CTA moments (Header, Hero, Closing), mathematically centered MARLOW grid header, crisp 1080p 30fps CRF-18 dentist video hero, RTL marquee, 0ms preloaded tab/story switching.",
+        note: "v3.1 QUIET LUXURY LIVE on classic Cloudflare Pages: 8 calm sections / 3 CTA moments, centered MARLOW grid header, crisp 1080p 30fps dentist video hero, RTL marquee, 0ms preloaded tabs, Google Reviews carousel + interactive Google Map embed (SoHo/West Village) with parking, subway, accessibility & opening times.",
         priority: "P0",
         defaultStatus: "done",
-        briefMd: `### Status — Marlow Dental v3 (Quiet Luxury) Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v3:** Audited 10 Tier-1 NYC/London clinics & trimmed pushy Wally-style funnel from **15 sections / 12 CTAs → 8 calm sections / 3 booking moments** (Header, Hero, Closing). Mathematically centered \`MARLOW\` wordmark (\`md:grid-cols-3\`), crisp \`1920x1080 30fps\` CRF-18 (4.7 Mbps) 3-clip studio video hero, transparent-to-slide-down white sticky header (zero scroll outline), RTL marquee, 0ms preloaded Treatments & Smile Stories, Before/After drag slider, calm Written Fees sheet (no comparison table), Studios + 5 FAQs, single graceful Closing Invitation, and monumental footer.`,
+        briefMd: `### Status — Marlow Dental v3.1 (Quiet Luxury + Google Reviews & Maps) Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v3.1:** Authentic Chelsea-Dental-inspired **Google Reviews carousel** (6 realistic patient reviews with verified badges, expandable Read more, horizontal arrows) + **live interactive Google Map embed** with SoHo/West Village studio switcher, floating Google Maps place card (\`Open in Maps\`), and practical patient details (Parking, Subway, Step-free Accessibility, day-by-day Opening Times, emergency buffer, 24h free reschedule, digital intake, direct desk). Keeps strict 8-section / 3-CTA quiet-luxury restraint.`,
       },
       {
         id: "proto-apexwerk-auto",

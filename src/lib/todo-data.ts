@@ -52,8 +52,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-launch-swarm-v11",
-        title: "Review marlow-dental.pages.dev & greenlight Marlow v2 upgrades",
-        note: "Check live marlow-dental.pages.dev + the 9 full-page Tier-1 sheets, then approve Marlow v2 upgrades (Before/After slider, HD video, clinical proof, dual CTA) before starting Auto/Bengkel.",
+        title: "Review live Marlow Dental v2 & greenlight APEXWERK Auto prototype",
+        note: "Marlow Dental v2 is live at marlow-dental.pages.dev (LTR marquee, borderless header, 0ms preloaded treatment/story images, Before/After slider). Inspect live on phone/desktop, then greenlight Prototype #2 (APEXWERK Auto on apexwerk-auto.pages.dev).",
         priority: "P0",
         defaultStatus: "in_progress",
       },
@@ -174,9 +174,17 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-aeo-analytics-setup",
         title: "Search & AI sweep: GSC sitemap/re-index, Bing import, GA4 AI channel & ChatGPT Hub",
-        note: "Re-check oddbranch.xyz/sitemap.xml & request re-indexing (/ and /founding-slot) in GSC, import GSC into Bing Webmaster Tools, add GA4 AI Search channel regex (chatgpt|perplexity|gemini|claude|copilot), and check chatgpt.com/business-hub.",
+        note: "Re-check oddbranch.xyz/sitemap.xml & request re-indexing (/ and /founding-slot) in GSC, import BOTH oddbranch.xyz & tweetcleaner.oddbranch.xyz from GSC into Bing Webmaster Tools, add GA4 AI Search channel regex (chatgpt|perplexity|gemini|claude|copilot), and check chatgpt.com/business-hub.",
         priority: "P1",
         defaultStatus: "not_started",
+      },
+      {
+        id: "todo-aeo-install-seo-mcps",
+        title: "Install $0 SEO/AEO MCP stack (SerpApi + GSC MCP)",
+        note: "Add SerpApi Official MCP (250 free/mo Google SERP + AI Overviews across 7 languages) & optional AminForou/mcp-gsc (uvx already installed) to ~/.gemini/config/mcp_config.json; local CWS rank checker check-cws-ranks.mjs is already ready.",
+        priority: "P1",
+        defaultStatus: "not_started",
+        briefMd: `### 3-Tool $0 Stack (See \`MULTILINGUAL_SEO_MCP_TOOLS_AND_BOOST_2026.md\`)\n1. **SerpApi Official MCP (2 min, 250 free/mo, no card):** Sign up at \`serpapi.com/users/sign_up\`, copy API key, add \`"serpapi": { "url": "https://mcp.serpapi.com/<KEY>/mcp" }\` to \`C:\\Users\\Lenovo\\.gemini\\config\\mcp_config.json\`, then refresh MCP Servers.\n2. **Google Search Console MCP (\`AminForou/mcp-gsc\`, free):** Enable Google Search Console API in Google Cloud Console, download Desktop OAuth JSON to \`C:\\Users\\Lenovo\\.gemini\\config\\gsc_client_secrets.json\`, add \`"gsc"\` using \`C:\\Users\\Lenovo\\AppData\\Local\\hermes\\bin\\uvx.exe\` + \`["mcp-search-console"]\`.\n3. **Local CWS 7-Language Rank Script (Already Ready):** \`node C:\\Dev\\TweetRemovalTool\\outputs\\marketing-research\\check-cws-ranks.mjs\`.`,
       },
       {
         id: "todo-aeo-week1-profiles",

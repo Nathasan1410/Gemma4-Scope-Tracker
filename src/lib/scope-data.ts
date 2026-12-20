@@ -105,10 +105,10 @@ export const SECTIONS: Section[] = [
       {
         id: "proto-harbour-dental",
         title: "Prototype #1: Marlow Dental (marlow-dental.pages.dev)",
-        note: "v1 live on classic Cloudflare Pages (11 real Unsplash photos + Lenis + 60s booking drawer); v2 upgrade ready from 10-site full-page dissection.",
+        note: "v2 LIVE on classic Cloudflare Pages: LTR marquee, borderless header (zero scroll outline), preloaded 0ms tab/story switching, Before/After drag slider, 3D scan consult proof, Wally comparison, dual In-Clinic/Video CTA, monumental footer.",
         priority: "P0",
-        defaultStatus: "in_progress",
-        briefMd: `### Status & v2 Upgrade Plan\n- **v1 Live:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`, 880 words, 0 errors).\n- **v2 Next (awaiting founder direction):** Interactive Before/After smile slider, real macro clinical photos + Pixabay HD ambient video, Rüh-style Smile Stories, numbered services + giant pull-quote, dual In-Clinic/Video CTA, and monumental full-width footer.`,
+        defaultStatus: "done",
+        briefMd: `### Status — Marlow Dental v2 Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v2:** Seamless left-to-right marquee (\`kiri ke kanan\`), clean fixed-height borderless header (zero scroll outline), pre-mounted & decoded treatment/story images for 0ms tab switches, interactive Before/After drag slider + Rüh-style Smile Stories, numbered clinical services + 3D scan photo, Wally sage-highlighted comparison column, giant forest pull-quote, dual In-Clinic vs Free Video Consult CTA, and monumental full-width \`MARLOW\` footer.`,
       },
       {
         id: "proto-apexwerk-auto",

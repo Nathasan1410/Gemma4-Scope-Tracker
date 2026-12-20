@@ -2,11 +2,19 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
+## 2026-12-20 Marlow Dental v2 Live on Cloudflare Pages
+
+### Changed
+
+- Marked `proto-harbour-dental` as completed (`defaultStatus: "done"`) after deploying Marlow Dental v2 live to `https://marlow-dental.pages.dev` with left-to-right moving marquee, clean fixed-height borderless header (eliminating scroll bottom outline), pre-mounted & decoded images for instant 0ms `#treatments` and `#results` tab switching, interactive Before/After drag slider, Rüh-style Smile Stories, numbered clinical services + 3D scan proof, Wally sage-highlighted comparison column, giant pull-quote, dual In-Clinic/Video CTA, and monumental full-width footer.
+- Updated `todo-launch-swarm-v11` to inspect live Marlow Dental v2 and greenlight Prototype #2 (`APEXWERK Auto` on `apexwerk-auto.pages.dev`).
+
 ## 2026-12-19 Web3Forms Live Lead Capture
 
 ### Added
 
 - Published full chronological Master Session Report (`report-2026-12-19-master-dev-ops-log`) in `src/lib/reports.ts` covering the Oddbranch cleanup, v10/v11 post-mortem, Commercial Media CLI, Cloudflare MCP/Pages, Marlow Dental + 10-site full-page REA dissection, Zoho Mail DNS/Aliases/MCP, and live Web3Forms lead capture, wired to render cleanly in both local and shared modes in the Reports tab.
+- Added `todo-aeo-install-seo-mcps` (`Oddbranch AEO & Entity`) for installing the `$0` multilingual SEO/AEO MCP stack (SerpApi Official MCP + `AminForou/mcp-gsc` + already-ready `check-cws-ranks.mjs`) and updated `todo-aeo-analytics-setup` to explicitly import both `oddbranch.xyz` and `tweetcleaner.oddbranch.xyz` into Bing Webmaster Tools.
 
 ### Changed
 

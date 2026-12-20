@@ -105,10 +105,10 @@ export const SECTIONS: Section[] = [
       {
         id: "proto-harbour-dental",
         title: "Prototype #1: Marlow Dental (marlow-dental.pages.dev)",
-        note: "v3.1 QUIET LUXURY LIVE on classic Cloudflare Pages: 8 calm sections / 3 CTA moments, centered MARLOW grid header, crisp 1080p 30fps dentist video hero, RTL marquee, 0ms preloaded tabs, Google Reviews carousel + interactive Google Map embed (SoHo/West Village) with parking, subway, accessibility & opening times.",
+        note: "v3.2 LIVE on classic Cloudflare Pages: 100% consistent Marlow typography & palette, 3-up paginated Google Reviews right after Clinicians, Written Fees + FAQ, then adblocker-proof Leaflet CartoDB Voyager interactive NYC Map (SoHo/West Village flyTo) + Access & Hours right below FAQ.",
         priority: "P0",
         defaultStatus: "done",
-        briefMd: `### Status — Marlow Dental v3.1 (Quiet Luxury + Google Reviews & Maps) Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v3.1:** Authentic Chelsea-Dental-inspired **Google Reviews carousel** (6 realistic patient reviews with verified badges, expandable Read more, horizontal arrows) + **live interactive Google Map embed** with SoHo/West Village studio switcher, floating Google Maps place card (\`Open in Maps\`), and practical patient details (Parking, Subway, Step-free Accessibility, day-by-day Opening Times, emergency buffer, 24h free reschedule, digital intake, direct desk). Keeps strict 8-section / 3-CTA quiet-luxury restraint.`,
+        briefMd: `### Status — Marlow Dental v3.2 (Consistent Typography + Interactive Leaflet Map) Live\n- **Live URL:** \`https://marlow-dental.pages.dev\` (standalone Vite + React + Tailwind v4 repo at \`C:\\Dev\\marlow-dental\`).\n- **Shipped in v3.2:** Unified Google Reviews & Studio Map sections to Marlow's exact bold + italic-serif typography & \`#FAF8F4\`/\`white\` tokens, switched Google Reviews to clean 3-up paginated cards (zero half-cut overflow), moved Interactive Map + Parking/Subway/Accessibility/Opening Times **directly below FAQ & above Closing Invitation** (matching Sixth Ave / Maison BE conversion rhythm), and replaced adblocker-blocked Google Maps iframe with a real interactive **Leaflet + CartoDB Voyager** NYC street map with terracotta pin & smooth \`flyTo\` between SoHo & West Village.`,
       },
       {
         id: "proto-apexwerk-auto",

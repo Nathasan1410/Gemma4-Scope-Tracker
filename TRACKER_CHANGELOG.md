@@ -6,7 +6,7 @@ This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, an
 
 ### Changed
 
-- Upgraded `proto-harbour-dental` to **Marlow Dental v3.1 (Quiet Luxury + Google Reviews & Live Maps)** live on `https://marlow-dental.pages.dev`: cut from 15 sections / 12 pushy CTAs down to **8 calm editorial sections & 3 booking moments**, fixed dead-center `MARLOW` header (`md:grid-cols-3`), upgraded Hero video to sharp `1920x1080 30fps` CRF-18 (`4.7 Mbps`), and added Chelsea-Dental-style Google Reviews carousel + live interactive Google Maps embed (SoHo / West Village) with parking, subway, step-free accessibility, day-by-day opening times, and practical first-visit notes.
+- Upgraded `proto-harbour-dental` to **Marlow Dental v3.2** live on `https://marlow-dental.pages.dev`: unified typography & palette across Google Reviews (`3-up` clean pagination right after Clinicians, zero half-cut cards) and Studios Map (`Leaflet + CartoDB Voyager` interactive adblocker-proof NYC street map with terracotta pin & smooth SoHo/West Village `flyTo`), sequenced directly below Written Fees + FAQ and right above the single Closing Invitation.
 - Updated `todo-launch-swarm-v11` to inspect live Marlow Dental v2 and greenlight Prototype #2 (`APEXWERK Auto` on `apexwerk-auto.pages.dev`).
 
 ## 2026-12-19 Web3Forms Live Lead Capture

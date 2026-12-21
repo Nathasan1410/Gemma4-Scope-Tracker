@@ -34,14 +34,14 @@ export const TODO_SECTIONS: Section[] = [
   {
     id: "todo-web-swarm",
     title: "Website & Prototypes",
-    focus: "Confirm cleaned oddbranch.xyz, commit local repos, and steer Marlow Dental v2 on Cloudflare Pages",
+    focus: "Commit clean local Git checkpoints and steer next prototype / outreach",
     tasks: [
       {
         id: "todo-review-v10",
         title: "Fix 4 real pixel bugs on oddbranch.xyz & 4 bugs on marlow-dental.pages.dev",
-        note: "Paste Part 1 of oddbranch_battle_pack_ready_to_execute.md to Dev Agent: fix Marlow invisible white nav links on cream, header/text collision, dark hero right-bottom CTA & wrapping pill; fix Oddbranch clipped navbar text, stale 'oddbranch studio.' screenshot, MagnetGrid blobs & add Marlow showcase link.",
+        note: "DONE: Marlow Dental v3.2 live (fixed contrast, slide-down header, centered logo, Esri map); oddbranch.xyz simplified to 3 plain-English offers + 6-step workflow, demoted Chrome extensions & scrubbed MV2/MV3 rescue pitch, fixed clipped navbar text, cleaned 'oddbranch' in TweetCleaner PNG, fixed Swara clip + linked Marlow Dental live demo, tuned MagnetGrid dots.",
         priority: "P0",
-        defaultStatus: "not_started",
+        defaultStatus: "done",
       },
       {
         id: "todo-git-commit-v10",
@@ -52,8 +52,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-launch-swarm-v11",
-        title: "Review live Marlow Dental v2 & greenlight APEXWERK Auto prototype",
-        note: "Marlow Dental v2 is live at marlow-dental.pages.dev (LTR marquee, borderless header, 0ms preloaded treatment/story images, Before/After slider). Inspect live on phone/desktop, then greenlight Prototype #2 (APEXWERK Auto on apexwerk-auto.pages.dev).",
+        title: "Review live Marlow Dental v3.2 & greenlight APEXWERK Auto prototype",
+        note: "Marlow Dental v3.2 is live at marlow-dental.pages.dev (1080p video hero, centered grid header, RTL marquee, 8 calm sections / 3 CTAs, 0ms tabs, 3-up Google Reviews, Esri Leaflet map) and now linked from oddbranch.xyz. Next: message hot leads or greenlight APEXWERK Auto.",
         priority: "P0",
         defaultStatus: "in_progress",
       },

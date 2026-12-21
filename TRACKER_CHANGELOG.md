@@ -2,10 +2,11 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
-## 2026-12-21 Oddbranch 5-Second Positioning, 3-Offer Simplification & Pixel Fixes
+## 2026-12-21 Oddbranch 5-Second Positioning, 3-Offer Simplification & Verified Top-5 Pricing Rebuild
 
 ### Changed
 
+- Rebuilt `#process` and `#pricing` on `oddbranch.xyz` strictly around the 5 forensically verified studio benchmarks (`baked.design/pricing`, `flowout.com/pricing`, `ditta.studio` / `michaelpumo.com`, `finsweet.com`, `alfdesigngroup.com`), purging all Dentifi/Designjoy funnel gimmicks (`Your total time needed` pills, discount strike-throughs, top sales banners) in favor of a calm 3-phase process (`Plan & scope` → `Design & build` → `Review & launch`), separated Two-Track Pricing (`01 · Website builds`: Single Landing Page `From $550` + Custom Website `$950` founding / `$1,800–$2,500` standard; `02 · Ongoing care & search visibility`: Monthly Care `$150/mo` + Google & AI Search `From $750`), 4-tile Studio Standards strip, and calm Flowout-style comparison table below pricing.
 - Marked `todo-review-v10` as completed (`defaultStatus: "done"`) after deploying the simplified `oddbranch.xyz` to Vercel Cloud: 5-second service-business website & online booking positioning, ONLY 3 plain-English offers (Custom Website/Redesign `$950` founding / `$1,800–$2,500` regular / `$450–$650` single ad landing page, Monthly Care Plan `$100–$195/mo`, Google & AI Search Visibility `$500–$1,000`), visible 6-step plain-English workflow, demoted Chrome extensions to a 1-line on-request note (removed all outdated MV2→MV3 migration & `$450` rescue pitch copy while keeping all indexed URLs `200 OK`), and fixed all 4 pixel bugs (removed clipped rolling navbar text, removed `"studio."` from `tweetcleaner-real-ui.png`, tightened Swara text + added live `marlow-dental.pages.dev` showcase card, and tuned `MagnetGrid` dots).
 - Synced `public/brief.md` and `todo-launch-swarm-v11` to reflect live Marlow Dental v3.2 (`Esri World Street Map`, RTL marquee, 8 calm sections) and the simplified 3-offer studio positioning.
 

@@ -15,8 +15,13 @@ import { ScopeCard } from "@/components/ScopeCard";
 import { SegmentAccordion } from "@/components/SegmentAccordion";
 import { ProjectBriefAccordion } from "@/components/ProjectBriefAccordion";
 import { MarkdownBlock } from "@/components/MarkdownBlock";
+import {
+  KnowledgeReader,
+  KnowledgeSidebar,
+  useKnowledgeState,
+} from "@/components/KnowledgeBrowser";
 
-type TrackerTab = "roadmap" | "todo" | "reports" | "changelog";
+type TrackerTab = "roadmap" | "todo" | "knowledge" | "reports" | "changelog";
 type SyncMode = "loading" | "local" | "shared";
 
 const THEME_STORAGE_KEY = "oddbranch-board:theme";
@@ -126,6 +131,7 @@ export default function Home() {
   const [showAllPriorities, setShowAllPriorities] = useState(true);
   const [isDark, setIsDark] = useState(true);
   const [syncMode, setSyncMode] = useState<SyncMode>("loading");
+  const knowledgeState = useKnowledgeState(activeTab === "knowledge");
   const [statusById, setStatusById] = useState<Record<string, TaskStatus>>(() =>
     buildDefaultStatusMap([...SECTIONS, ...TODO_SECTIONS]),
   );
@@ -475,7 +481,7 @@ export default function Home() {
                   Oddbranch Board
                 </h1>
                 <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
-                  Studio roadmap, personal To-Do, and TweetCleaner tracker.
+                  Studio roadmap, personal To-Do, knowledge base, and TweetCleaner tracker.
                 </p>
               </div>
             </div>
@@ -506,6 +512,19 @@ export default function Home() {
                   aria-pressed={activeTab === "todo"}
                 >
                   To-Do
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("knowledge")}
+                  className={[
+                    "h-8 rounded-full px-3 text-xs font-semibold transition",
+                    activeTab === "knowledge"
+                      ? "bg-zinc-900 text-white dark:bg-[#f2ff37] dark:text-[#111111]"
+                      : "text-zinc-600 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200",
+                  ].join(" ")}
+                  aria-pressed={activeTab === "knowledge"}
+                >
+                  Knowledge
                 </button>
                 <button
                   type="button"
@@ -584,7 +603,9 @@ export default function Home() {
           <section className="min-h-0">
             <div className="h-full rounded-3xl border border-zinc-200 bg-white/60 p-3 backdrop-blur dark:border-zinc-800/90 dark:bg-zinc-900/50">
               <div className="h-full overflow-auto pr-1">
-                {activeTab === "changelog" ? (
+                {activeTab === "knowledge" ? (
+                  <KnowledgeSidebar state={knowledgeState} />
+                ) : activeTab === "changelog" ? (
                   changelogEntries.length === 0 ? (
                     <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-4 py-5 text-sm text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                       No changelog entries yet. Edit{" "}
@@ -700,7 +721,9 @@ export default function Home() {
 
           <section className="min-h-0">
             <div className="h-full overflow-auto rounded-3xl border border-zinc-200 bg-white/70 p-5 backdrop-blur dark:border-zinc-800/90 dark:bg-zinc-900/55">
-              {activeTab === "changelog" ? (
+              {activeTab === "knowledge" ? (
+                <KnowledgeReader state={knowledgeState} />
+              ) : activeTab === "changelog" ? (
                 (() => {
                   const entry = changelogEntries.find((e) => e.id === selectedChangelogId) ?? changelogEntries[0];
                   if (!entry) {

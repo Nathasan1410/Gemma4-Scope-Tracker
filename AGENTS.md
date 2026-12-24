@@ -12,6 +12,7 @@ Always check `node_modules/next/dist/docs/` before modifying Next.js-specific AP
 |---|---|---|
 | **Roadmap** (tracks, studio/TweetCleaner milestones, priorities, task briefs) | `src/lib/scope-data.ts` (`SECTIONS`) | `docs/guides/ROADMAP_GUIDE.md` |
 | **Founder To-Do** (personal daily/weekly checklist buckets & tasks) | `src/lib/todo-data.ts` (`TODO_SECTIONS`) | `docs/guides/TODO_GUIDE.md` |
+| **Knowledge Base** (all MD handbooks, research dossiers, transcripts, & source links) | `public/knowledge/**/*.md` + `scripts/build-knowledge-index.mjs` | `docs/guides/KNOWLEDGE_GUIDE.md` |
 | **Changelog** (log what changed on the board — required after Roadmap/To-Do edits) | `TRACKER_CHANGELOG.md` | `docs/guides/REPORTS_AND_CHANGELOG_GUIDE.md` |
 | **Reports** (markdown progress reports synced via Vercel Blob) | Live UI / `/api/tracker-state` (`reports[]`) | `docs/guides/REPORTS_AND_CHANGELOG_GUIDE.md` |
 | **Oddbranch Brief** (top accordion summary on Roadmap tab) | `public/brief.md` | `docs/guides/BRIEF_GUIDE.md` |
@@ -25,7 +26,7 @@ Always check `node_modules/next/dist/docs/` before modifying Next.js-specific AP
 
 1. **Never rename or reuse existing `task.id` values.** `localStorage` (`scope-tracker:v1`) and Vercel Blob snapshots map task completion statuses by `task.id`. Renaming an ID wipes the founder's saved status.
 2. **Never re-add the `Resources` tab or `/api/resource`.** It was intentionally removed to keep the board fast and bloat-free.
-3. **Keep 4 tabs only:** `Roadmap` | `To-Do` | `Reports` | `Changelog`.
+3. **Keep 5 tabs only:** `Roadmap` | `To-Do` | `Knowledge` | `Reports` | `Changelog`.
 4. **Always update `TRACKER_CHANGELOG.md`** whenever you add, remove, or significantly change tasks/sections in `scope-data.ts` or `todo-data.ts`.
 5. **Respect Oddbranch brand consistency:** 1-word brand **`Oddbranch`** (never `Oddbranch Studio` in UI), primary email **`hello@oddbranch.xyz`**, brand badge **`[ob.]`** (`#f2ff37` on `#111111`).
 6. **Verify before finishing:** Run `npm run build` and `npm run lint` inside `C:\Dev\oddbranch-scopetracker\repo` after code/data edits.

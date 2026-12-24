@@ -2,6 +2,19 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
+## 2026-12-24 Dedicated Knowledge Tab (77 MD Docs, Transcripts & 1,300 Source Links)
+
+### Added
+
+- Added the new **Knowledge** tab (`Roadmap | To-Do | Knowledge | Reports | Changelog`) powered by `src/components/KnowledgeBrowser.tsx` and `src/lib/knowledge-index.ts`, importing all **77 Markdown knowledge files** (`public/knowledge/**/*.md`) including the Master Knowledge Board (`KB-01` → `KB-09`), 19 X/Instagram link validations & verbatim InstaBox transcripts (`raw_14_ig_reels_transcripts.md`), 22 real-agency forensic audits, 71 Tier-1 benchmarks, 90 dentist leads, and Top-8 paid-ad pre-build packs.
+- Added instant search across all 77 docs, 7 category filter pills, a global **Links** directory of **1,300 deduplicated external reference URLs**, per-document **Referenced Sources & Links** drawer, **Raw MD / Rendered** toggle, **Copy MD**, **Download `.md`**, copyable repo path for AI agents, and clickable in-app cross-links between `.md` files.
+- Added reusable indexer `scripts/build-knowledge-index.mjs` and maintenance guide `docs/guides/KNOWLEDGE_GUIDE.md`.
+
+### Changed
+
+- Upgraded `src/components/MarkdownBlock.tsx` with clean GFM table styling, external link attributes, and internal `/knowledge/*.md` navigation callbacks.
+- Updated `AGENTS.md` routing table and tab count (5 tabs; `Resources` remains permanently removed).
+
 ## 2026-12-21 Oddbranch 5-Second Positioning, 3-Offer Simplification & Verified Top-5 Pricing Rebuild
 
 ### Changed

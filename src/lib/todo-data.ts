@@ -160,9 +160,9 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-bing-ig-x",
         title: "Complete claimed Oddbranch & TweetCleaner social bios + 1 YouTube channel setup",
-        note: "30-min cap (do not grind social daily yet): add exact canonical bio + URL on claimed Oddbranch & TweetCleaner socials, open YouTube channel (start with 1 unified or TweetCleaner-first demo upload), and pass all live profile URLs to Dev Agent for Organization.sameAs.",
+        note: "X @oddbranchxyz & @tweetcleanerxyz claimed and wired into Organization.sameAs & SoftwareApplication.sameAs on both oddbranch.xyz and tweetcleaner.oddbranch.xyz (alongside IG/Threads @oddbranch.xyz, YT @oddbranchxyz, GitHub oddbranch & LinkedIn). Remaining: finish canonical bios + 1 pinned post on both X accounts.",
         priority: "P1",
-        defaultStatus: "not_started",
+        defaultStatus: "in_progress",
       },
       {
         id: "todo-calendar-nppn-2027",
@@ -181,9 +181,9 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-aeo-analytics-setup",
         title: "Free 2026 AI & Search stack: GSC BigQuery, Bing, Brave Search, Clarity & ChatGPT Hub",
-        note: "1) Verify sitemap-index.xml on TweetCleaner & sitemap.xml on oddbranch.xyz in GSC + enable BigQuery Bulk Data Export (prevents 16-mo expiry). 2) Import BOTH into Bing Webmaster Tools. 3) Submit BOTH to Brave Search (Claude's search index!). 4) Claim chatgpt.com/business-hub (DNS TXT). 5) Install Microsoft Clarity (free AI Citations dashboard) + custom GA4 regex incl. perplexity.ai.",
+        note: "Clarity code is already wired in oddbranch.xyz (NEXT_PUBLIC_CLARITY_PROJECT_ID) & tweetcleaner.oddbranch.xyz (PUBLIC_CLARITY_PROJECT_ID) — remaining: 1) Create 2 Clarity projects & paste IDs into Vercel Production Env + redeploy. 2) Verify sitemaps + GSC BigQuery Bulk Export. 3) Import BOTH into Bing Webmaster Tools & Brave Search. 4) Claim chatgpt.com/business-hub (DNS TXT) + GA4 AI regex.",
         priority: "P0",
-        defaultStatus: "not_started",
+        defaultStatus: "in_progress",
       },
       {
         id: "todo-aeo-install-seo-mcps",
@@ -211,9 +211,9 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-dev-anti-slop-gate",
         title: "Dev SOP: Add Meng To no-ai-design-slop/SKILL.md + Clarity to oddbranch.xyz & pre-builds",
-        note: "Cherry-pick ONLY agent-skills/ui/no-ai-design-slop/SKILL.md from github.com/MengTo/Skills as final pre-deploy QA gate for Dev Agent/OpenCode, and wire Microsoft Clarity snippet into oddbranch.xyz & tweetcleaner.oddbranch.xyz.",
+        note: "DONE: Cherry-picked agent-skills/ui/no-ai-design-slop/SKILL.md into C:\\Dev\\New-Project-Init\\.agents\\skills\\ & ~/.gemini/skills/ + wired mandatory QA gate in AGENTS.md; wired env-gated Microsoft Clarity into oddbranch.xyz & tweetcleaner.oddbranch.xyz; synced contextual links & Organization.sameAs across both domains.",
         priority: "P1",
-        defaultStatus: "not_started",
+        defaultStatus: "done",
       },
       {
         id: "todo-aeo-youtube-demos",

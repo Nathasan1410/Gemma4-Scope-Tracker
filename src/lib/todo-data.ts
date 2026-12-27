@@ -117,9 +117,16 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-tc-gsc-ar-aeo-baseline",
-        title: "Request GSC indexing for /ar & fill 10 TweetCleaner AEO probes",
-        note: "Submit final 1 URL (tweetcleaner.oddbranch.xyz/ar) in GSC & log remaining 10 logged-out 7-language probes in AEO_BASELINE_TRACKING.csv.",
-        priority: "P1",
+        title: "Fix TweetCleaner GSC 'Crawled - currently not indexed' (Dev + Admin)",
+        note: "DEV: translate 100% banner/nav/footer on locales (currently 41%–66% EN), temporarily noindex 12 thin /xx/how-to/* & /xx/tools/* subpages, add 301 /tools/archive-inspector -> /tools/x-archive-inspector, thicken EN /alternatives/* to 900–1,200w, add contextual links from oddbranch.xyz. ADMIN: verify GSC uses sitemap-index.xml (not 404 sitemap.xml), do NOT re-click Validate Fix, Request Indexing on top 5–8 upgraded URLs after deploy.",
+        priority: "P0",
+        defaultStatus: "not_started",
+      },
+      {
+        id: "todo-tc-dofollow-backlinks",
+        title: "Earn 5–8 real dofollow backlinks to tweetcleaner.oddbranch.xyz (AFTER video demo)",
+        note: "CWS links are nofollow/ugc (good for discovery/AI trust, zero PageRank). After uploading the <60s demo video: submit Product Hunt, AlternativeTo, Indie Hackers, GitHub README, plus 1 technical Dev.to/Hashnode post on ghost retweets linking straight to /tools/x-archive-inspector & /alternatives.",
+        priority: "P0",
         defaultStatus: "not_started",
       },
       {
@@ -138,8 +145,8 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-record-5-looms",
-        title: "Message first 5–10 verified broken-site leads (27-lead Battle Pack ready!)",
-        note: "Start with Top 5 layups (Detail Lab SG expired SSL, KD Auto Adelaide dead DNS, Protouch NZ broken +61 call link, Royal Oak Dental NZ wordpress@example.com, Pang & Ng SG /blank Call Us) from oddbranch_battle_pack_ready_to_execute.md — pre-sell 1-page preview + $350–$450 Founding Sprint (50/50).",
+        title: "Outreach Batch 1: Top Paid-Ad Clinics (pre-builds ready) + SG/Perth/NZ Agencies",
+        note: "Send 10–15 plain-text emails/day (ZERO links in Touch 1, Tue–Thu 08:30–10:30 local) to live-scanned paid-ad leakers (Roanco Dental, Dianella Dental, Malvern Dental, Proud Smile / david@milkywaydesign.com.au) + boutique/dental agencies from oddbranch_prospects_master.csv. Send preview link / 55s captioned Loom ONLY after they reply 'sure'.",
         priority: "P0",
         defaultStatus: "not_started",
       },
@@ -152,8 +159,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-bing-ig-x",
-        title: "Claim X @oddbranchxyz, add IG mobile bio link & sync HD avatar",
-        note: "Once hello@oddbranch.xyz is live: claim X @oddbranchxyz, add https://oddbranch.xyz to IG bio via phone, and upload nathanael-avatar-HD-office-bg.jpg to X, LinkedIn & Peerlist.",
+        title: "Complete claimed Oddbranch & TweetCleaner social bios + 1 YouTube channel setup",
+        note: "30-min cap (do not grind social daily yet): add exact canonical bio + URL on claimed Oddbranch & TweetCleaner socials, open YouTube channel (start with 1 unified or TweetCleaner-first demo upload), and pass all live profile URLs to Dev Agent for Organization.sameAs.",
         priority: "P1",
         defaultStatus: "not_started",
       },
@@ -173,9 +180,9 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-aeo-analytics-setup",
-        title: "Search & AI sweep: GSC sitemap/re-index, Bing import, GA4 AI channel & ChatGPT Hub",
-        note: "Re-check oddbranch.xyz/sitemap.xml & request re-indexing (/ and /founding-slot) in GSC, import BOTH oddbranch.xyz & tweetcleaner.oddbranch.xyz from GSC into Bing Webmaster Tools, add GA4 AI Search channel regex (chatgpt|perplexity|gemini|claude|copilot), and check chatgpt.com/business-hub.",
-        priority: "P1",
+        title: "Free 2026 AI & Search stack: GSC BigQuery, Bing, Brave Search, Clarity & ChatGPT Hub",
+        note: "1) Verify sitemap-index.xml on TweetCleaner & sitemap.xml on oddbranch.xyz in GSC + enable BigQuery Bulk Data Export (prevents 16-mo expiry). 2) Import BOTH into Bing Webmaster Tools. 3) Submit BOTH to Brave Search (Claude's search index!). 4) Claim chatgpt.com/business-hub (DNS TXT). 5) Install Microsoft Clarity (free AI Citations dashboard) + custom GA4 regex incl. perplexity.ai.",
+        priority: "P0",
         defaultStatus: "not_started",
       },
       {
@@ -189,15 +196,22 @@ export const TODO_SECTIONS: Section[] = [
       {
         id: "todo-aeo-week1-profiles",
         title: "Claim Crunchbase, Trustpilot, GoodFirms & StackShare (+ GitHub Org README)",
-        note: "Verify with hello@oddbranch.xyz + exact Yogyakarta canonical bio, add .github/profile/README.md to already-claimed github.com/oddbranch, then pass live URLs to Dev Agent for Organization.sameAs (skip Fazier free, Uneed free & LinkedIn /pulse/).",
+        note: "Verify with hello@oddbranch.xyz + exact 1-sentence Yogyakarta canonical bio, add .github/profile/README.md to github.com/oddbranch, then pass live URLs to Dev Agent for Organization.sameAs.",
         priority: "P1",
         defaultStatus: "not_started",
-        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent software and web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom business websites, online booking flows, and Manifest V3 Chrome extensions — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org README** (already claimed \`github.com/oddbranch\` → add \`.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Dev & Chrome Extensions; list $950 Sprint & $450 Rescue)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)`,
+        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom websites and online booking systems for service businesses — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org README** (already claimed \`github.com/oddbranch\` → add \`.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Design & Booking Systems)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)`,
       },
       {
         id: "todo-aeo-4-articles",
         title: "Publish 4 non-paywalled AEO articles (Dev.to, Hashnode, Medium, Substack)",
-        note: "Cover MV3 Blue Argon fixes, TweetCleaner v2.6.1 zero-OAuth, clinic booking speed (Medium MUST be non-paywalled), and Oddbranch Yogyakarta story. Optional: GitHub MV3 checklist repo (20 topics).",
+        note: "Cover TweetCleaner ghost-retweet rest_id engineering (linking to tweetcleaner.oddbranch.xyz), clinic website speed & booking conversion, Oddbranch Yogyakarta build story, and 1 balanced /vs/ teardown (Medium MUST be non-paywalled).",
+        priority: "P1",
+        defaultStatus: "not_started",
+      },
+      {
+        id: "todo-dev-anti-slop-gate",
+        title: "Dev SOP: Add Meng To no-ai-design-slop/SKILL.md + Clarity to oddbranch.xyz & pre-builds",
+        note: "Cherry-pick ONLY agent-skills/ui/no-ai-design-slop/SKILL.md from github.com/MengTo/Skills as final pre-deploy QA gate for Dev Agent/OpenCode, and wire Microsoft Clarity snippet into oddbranch.xyz & tweetcleaner.oddbranch.xyz.",
         priority: "P1",
         defaultStatus: "not_started",
       },

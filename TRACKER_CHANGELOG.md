@@ -2,6 +2,18 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
+## 2026-12-27 Founder To-Do Sync (GSC Indexing Fix, Dofollow Backlink Sequence & 2026 AI Stack)
+
+### Added
+
+- Added `todo-tc-dofollow-backlinks` (5–8 real `dofollow` backlinks to `tweetcleaner.oddbranch.xyz` sequenced *after* the `<60s` YouTube demo video) and `todo-dev-anti-slop-gate` (`no-ai-design-slop/SKILL.md` + Microsoft Clarity snippet).
+
+### Changed
+
+- Updated `todo-tc-gsc-ar-aeo-baseline` to target the real live root causes of `Crawled - currently not indexed` (100% locale UI translation to fix 41%–66% EN chrome, temporary `noindex` on 12 thin localized subpages, 301 `/tools/archive-inspector` → `/tools/x-archive-inspector`, thickening EN `/alternatives/*`, and verifying `sitemap-index.xml`).
+- Upgraded `todo-aeo-analytics-setup` to P0 including **Brave Search** (Claude index), **Microsoft Clarity** (free AI Citations), **GSC BigQuery Export**, and **`chatgpt.com/business-hub`**.
+- Updated `todo-record-5-looms`, `todo-bing-ig-x`, `todo-aeo-week1-profiles`, and `todo-aeo-4-articles` to match the simplified 3-offer web studio positioning, Paid-Ad clinic pre-builds + SG/Perth/NZ agency outreach, and claimed Oddbranch/TweetCleaner social bios.
+
 ## 2026-12-24 Dedicated Knowledge Tab (77 MD Docs, Transcripts & 1,300 Source Links)
 
 ### Added

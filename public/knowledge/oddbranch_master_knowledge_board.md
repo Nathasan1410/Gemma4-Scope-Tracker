@@ -321,7 +321,11 @@ Google does **not** ban sites simply for using AI — it penalizes **Scaled Cont
    - MV2 → MV3 migration is **100% dead** (Chrome purged 44,158 MV2 listings Oct 2025; final wipe Aug 31, 2026). Demote Chrome extensions to a **1-line "also available on request"** capability (`TweetCleaner` stays strictly as proof + own product).
    - Sell ONLY 3 plain-English offers: **(1) Custom Website / Redesign** (`$950` founding / `$1,800–$2,500` standard; `$450–$650` single ad LP), **(2) Monthly Care Plan** (`$100–$195/mo`), **(3) Google & AI Search Visibility / Local SEO** (`+$500–$1,000` setup or `$500–$1,000/mo`).
 2. **2026 Free AI Visibility Tracking Stack (Verified Live Late 2026):**
-   - Claim **`chatgpt.com/business-hub`** (free beta Nov 2026, DNS TXT verify).
+   - Claim **`chatgpt.com/business-hub`** (free beta Nov 2026). **First-hand verified flow (2026-12-27):**
+     - Search business name → scroll to bottom → *Create new business profile* (choose `Web designer` for studio / `Software company` for SaaS; `More about your business` has a strict **300-char limit** — keep pricing evergreen!).
+     - Verification accepts **HTML file upload** (`public/openai-business-profile-*.html`), HTML tag, or DNS TXT.
+     - **Hard KYC Gate (Persona):** Requires **live Face Verification + Govt ID + Official Business Registration Doc** (ID: **NIB OSS perorangan** from `oss.go.id` or **SKT NPWP** from Coretax; AU: ABN/ASIC extract; SG: ACRA BizFile; NZ: NZBN; UK: Companies House).
+     - **Client Onboarding SOP:** Never submit Persona KYC with Nathanael's ID for clients — Oddbranch handles domain verification file + copy + `600×600` square photos, and the **client spends 3 min doing Persona Face/ID + uploading their 1-page business doc** on their own device.
    - Submit sitemaps to **Google Search Console + Bing Webmaster Tools + Brave Search** *(Anthropic/Claude uses Brave Search as its independent index!)*.
    - Install **Microsoft Clarity** (free **AI Visibility / Citations** dashboard).
    - Enable **GSC BigQuery Bulk Data Export** immediately (not retroactive; prevents 16-month data loss) and add a custom GA4 regex including `perplexity.ai`.
@@ -335,3 +339,29 @@ Google does **not** ban sites simply for using AI — it penalizes **Scaled Cont
    - **Payment flexibility without discounting:** Keep 50/50 default; if a prospect genuinely lacks lump-sum cash, split into 2–3 payments with a **+15%–20% term premium** and keep DNS/source gated on staging until paid in full.
    - **Hard Reject 10k/day Azure/InboxKit email spam (`@jaydenleilua`) & 500-page AI doorway sites (`@SearchForRyan`):** Microsoft `550 5.7.237/708` tenant bans + `$354–$900+/mo` burn + Google site-wide penalties (4 core + 4 spam updates in 2026).
    - **TweetCleaner Content Hook:** Steal `@ashigamedev` *"Human vs Tool/AI"* 30–60s duel videos + `@robj3d3` `<10k`-view YouTube demos (high AI citation leverage) — skip `$5–$10` Pinterest/Gumroad template farming (29%–30% fee drag).
+
+---
+
+## Module 10: 2027-01-01 406-Source Validation (`jadiweb.id`, GSC Platform Properties, Paid Ads & `.xyz` Escape Plan) (`KB-10`)
+
+*Synthesized from 5 parallel Gemini Helium investigations totaling **406 verified canonical 2025–2026 sources** (full synthesis: [oddbranch_fb_thread_406_source_master_validation.md](/knowledge/oddbranch_fb_thread_406_source_master_validation.md); individual dossiers in `scratch/fb_thread_validation/01..05_*.md`).*
+
+1. **Claim #1 — Head-Term Agency SEO vs. Sub-Vertical/BOFU & Client Map Pack (`85% Valid`):**
+   - Live PANDI RDAP + sitemap audit of `jadiweb.id` (registered `2026-05-29`, 7.1 mos old): clean technical SEO (`200`, JSON-LD `@graph`), yet stalled because it targeted generic `"Jasa pembuatan website untuk bisnis"`, built 0 vertical/local pages, and suffered topical dilution (`apa-itu-hosting` mixed with `vibe-coding`, `opencode`, `php2shell`).
+   - Brute-forcing KD 70+ `"web design agency"` needs **84–756+ referring domains (`\$40k–\$102k+` link value)**; only **`1.74%`** of newly published URLs hit Top 10 in Year 1 (Ahrefs).
+   - **Correction to binary view:** `oddbranch.xyz` isn't restricted *only* to brand searches — while head terms are unwinnable on `\$0`, **narrow BOFU problem/migration pages, `/compare/*` teardowns, free interactive tools (`/tools/*`), and sub-vertical landing pages** rank **`2×–4×` faster (3–6 mos)**, and client local service + Map Pack pages rank **`6×–18×` faster (4–12 weeks)**.
+2. **Claim #2 — Generic AI TOFU Blogs vs. BOFU Case Studies & Teardowns (`85% Valid` + 2 Nuances):**
+   - `68.01%` of US Google searches end zero-click (SparkToro/Similarweb Jun 2026), Google AI Mode is `92%–94%` zero-click (Semrush), and `#1` organic CTR drops `-58%` when AI Overviews appear (Ahrefs Feb 2026). TOFU blog CVR is `0.03%–0.19%` vs. BOFU pain-point/comparison CVR of `4.19%–4.78%` (~`25×` higher, Grow & Convert).
+   - **Nuance A:** Google does **NOT** penalize AI-assisted writing itself (`0.011` correlation in Ahrefs' 600,000-URL study; `81.9%` of Top-20 pages & `87.8%` of AIO citations are human+AI hybrid) — it kills unedited zero-information-gain commodity text (`5.44×` less traffic).
+   - **Nuance B:** BOFU comparison queries ALSO trigger AI Overviews `82%–96%` of the time; they convert (`4.4×–23×` higher AI referral CVR) only when backed by first-hand UI screenshots, real benchmarks, and verifiable pricing tables.
+3. **Claim #3 — Founder Entity, `Person.sameAs` Bug & GSC Platform Properties (`90% Valid` + 2 Live Discoveries):**
+   - **Discovery A — GSC Platform Properties (`sc-creator-profile:`) is 100% REAL:** Public Instagram Business/Creator accounts became Google-indexed **July 10, 2025**, and Google launched **GSC Platform Properties** globally in **July 2026** (+ API/BigQuery **Dec 9, 2026**), letting founders connect **Instagram, TikTok, X, and YouTube via OAuth directly inside Google Search Console** to track organic Google impressions/clicks per social profile!
+   - **Discovery B — Live JSON-LD Bug on `oddbranch.xyz`:** `https://github.com/oddbranch` is listed in **BOTH** `Person.sameAs` (`#founder`) AND `Organization.sameAs` (`#organization`), conflating Nathanael Santoso (who also collides in Google SERPs with a BINUS Jakarta ICPC Competitive Programming namesake!) with the studio entity. **Fix:** `Person.sameAs` must point to `https://github.com/Nathasan1410` (personal), while `Organization.sameAs` keeps `https://github.com/oddbranch` (org).
+   - Branded web mentions correlate **`3×+` stronger** with AI Overview visibility (`0.664`) than raw backlinks (`0.218`, Ahrefs 75k-brand study — led by YouTube `0.737` & Reddit `0.75`), though `92%+` of Top-10 pages still require baseline referring domains.
+4. **Claim #4 — Paid Ads Economics for Web Design (`95% Valid` — Hard `\$0` Ads Freeze Below `\$3k` LTV):**
+   - Akbar's `18 Meta leads → 1 close (5.56%)` is actually **at/above B2B Meta Ads benchmark (`2%–5%`)** — he broke even purely because low ticket (`Rp 2M`) ≈ CAC (`18 × Rp 100k + 11% PPN = Rp 1.998M`).
+   - In Tier-1 markets (`SG S\$31.30/click`, `US/AU \$8–\$35+/click`, Google CPL `\$90–\$250+`), realistic paid-ads CAC to close 1 web client is **`\$1,000–\$3,300+`**, requiring a **`\$3,000–\$10,000+` minimum deal LTV** for healthy 3:1 LTV:CAC. Never touch paid ads on `<\`\$1k` builds.
+5. **Claim #5 — `.xyz` Trust Burden, `SeedBacklink` Geo-Mismatch & Live-Tested `\$0` `dofollow` Stack (`80% Valid`):**
+   - Google (Sept 2025) confirmed spam-abused cheap TLDs like `.xyz` carry a *"significant burden to overcome"* — `tweetcleaner.oddbranch.xyz` needs **`5–15` clean English referring domains** (not `0`, and not Yusuf's `100+`).
+   - Reject Indonesian PBN/marketplace links (`SeedBacklink` — *#1 in Southeast Asia*, not Asia — and ID news advertorials at Rp 3.2M–4.7M, which are `nofollow` + ID-geo/language mismatched for English USD positioning).
+   - **Live-inspected `\$0` `dofollow` & Entity Stack:** **`Dev.to` article body links (`100% dofollow` — 370/370 links verified live; profile links are `ugc`)**, `HackerNoon`, `Hashnode`, `StackShare`, **`SourceBottle` (`\$0` AU/NZ journalist quotes → Tier-1 editorial mentions)**, plus DR 90+ entity anchors (`GitHub`, `AlternativeTo`, `Crunchbase`, `Product Hunt`, `GoodFirms`/`Clutch`, YouTube).

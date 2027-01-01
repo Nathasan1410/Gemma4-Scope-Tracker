@@ -2,6 +2,18 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
+## 2027-01-01 406-Source Agency SEO, Entity, Paid Ads & Backlink Validation Sync
+
+### Added
+
+- Synced the **406-source Master Validation Pack** (`oddbranch_fb_thread_406_source_master_validation.md` pinned under `Master Handbook` + 5 Helium research dossiers `scratch/fb_thread_validation/01..05_*.md` and `scratch/gsc_crawled_not_indexed_diagnosis.md` under `Market & Geo Research`, plus `Module 10 / KB-10` in `oddbranch_master_knowledge_board.md`) into the live **Knowledge** tab.
+
+### Changed
+
+- Updated `todo-aeo-analytics-setup` to include **Google Search Console Platform Properties (`sc-creator-profile:` via OAuth, launched July 2026)** for connecting `@OddbranchXyz`, `@tweetcleanerxyz`, Instagram `@oddbranch.xyz`, and YouTube `@oddbranchxyz` directly inside GSC, alongside completing the final OSS NIB PDF upload in `chatgpt.com/business-hub` Persona KYC (`oddbranch.xyz` HTML domain verification already live).
+- Updated `todo-aeo-week1-profiles` to flag the live `oddbranch.xyz` JSON-LD disambiguation fix (`Person.sameAs` → `github.com/Nathasan1410` vs. `Organization.sameAs` → `github.com/oddbranch`) and add **`SourceBottle`** (`$0` AU/NZ earned journalist quotes).
+- Updated `todo-tc-dofollow-backlinks` with the live-verified `Dev.to` HTML inspection (`100% dofollow` on article body links vs. `ugc` on profile links) and Google's Sept 2025 `.xyz` TLD trust threshold (`5–15` clean English referring domains; hard pass on ID `SeedBacklink`).
+
 ## 2026-12-27 Founder To-Do Sync (GSC Indexing Fix, Dofollow Backlink Sequence & 2026 AI Stack)
 
 ### Added

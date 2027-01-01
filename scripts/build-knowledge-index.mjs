@@ -20,6 +20,7 @@ const CATEGORY_ORDER = [
 
 const PINNED_SLUGS = new Set([
   "oddbranch_master_knowledge_board",
+  "oddbranch_fb_thread_406_source_master_validation",
   "oddbranch_19_links_transcripts_and_validated_knowledge",
   "oddbranch_top8_ad_leaker_prebuild_pack",
   "oddbranch_locked_zero_budget_direction",
@@ -46,6 +47,7 @@ function classifyDoc(rel) {
   const r = rel.toLowerCase();
   if (
     r === "oddbranch_master_knowledge_board.md" ||
+    r === "oddbranch_fb_thread_406_source_master_validation.md" ||
     r === "oddbranch_locked_zero_budget_direction.md" ||
     r === "oddbranch_master_validation_and_1k_roadmap.md" ||
     r === "oddbranch_zero_copium_idea_validation.md"
@@ -86,6 +88,8 @@ function classifyDoc(rel) {
     return "Leads & Pre-Builds";
   }
   if (
+    r.startsWith("scratch/fb_thread_validation/") ||
+    r.includes("gsc_crawled_not_indexed") ||
     r.startsWith("scratch/geo/") ||
     r.startsWith("scratch/deep_decision/") ||
     r.startsWith("scratch/final_truth/") ||

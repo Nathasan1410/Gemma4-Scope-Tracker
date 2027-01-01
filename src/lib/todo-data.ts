@@ -124,8 +124,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-tc-dofollow-backlinks",
-        title: "Earn 5–8 real dofollow backlinks to tweetcleaner.oddbranch.xyz (AFTER video demo)",
-        note: "CWS links are nofollow/ugc (good for discovery/AI trust, zero PageRank). After uploading the <60s demo video: submit Product Hunt, AlternativeTo, Indie Hackers, GitHub README, plus 1 technical Dev.to/Hashnode post on ghost retweets linking straight to /tools/x-archive-inspector & /alternatives.",
+        title: "Earn 5–15 English referring domains to tweetcleaner.oddbranch.xyz (AFTER video demo)",
+        note: "CWS links are nofollow/ugc & .xyz carries Google's Sept 2025 TLD trust hurdle (needs 5–15 clean English RDs; never buy ID SeedBacklink). After uploading <60s demo: publish Dev.to technical post (article body links verified 100% dofollow!), Hashnode, HackerNoon, StackShare, plus DR 90+ anchors (Product Hunt, AlternativeTo, GitHub README).",
         priority: "P0",
         defaultStatus: "not_started",
       },
@@ -180,8 +180,8 @@ export const TODO_SECTIONS: Section[] = [
     tasks: [
       {
         id: "todo-aeo-analytics-setup",
-        title: "Free 2026 AI & Search stack: GSC BigQuery, Bing, Brave Search, Clarity & ChatGPT Hub",
-        note: "Clarity code is already wired in oddbranch.xyz (NEXT_PUBLIC_CLARITY_PROJECT_ID) & tweetcleaner.oddbranch.xyz (PUBLIC_CLARITY_PROJECT_ID) — remaining: 1) Create 2 Clarity projects & paste IDs into Vercel Production Env + redeploy. 2) Verify sitemaps + GSC BigQuery Bulk Export. 3) Import BOTH into Bing Webmaster Tools & Brave Search. 4) Claim chatgpt.com/business-hub (DNS TXT) + GA4 AI regex.",
+        title: "Free 2026 AI & Search stack: GSC Platform Properties, BigQuery, Bing, Brave, Clarity & ChatGPT Hub",
+        note: "1) Connect GSC Platform Properties (sc-creator-profile: via OAuth, live July 2026) for X @OddbranchXyz & @tweetcleanerxyz, IG @oddbranch.xyz, and YouTube @oddbranchxyz + enable GSC BigQuery Bulk Export. 2) Create 2 Clarity projects & paste NEXT_PUBLIC_CLARITY_PROJECT_ID / PUBLIC_CLARITY_PROJECT_ID into Vercel + redeploy. 3) Import both domains into Bing Webmaster Tools & Brave Search. 4) Finish OSS NIB PDF upload in chatgpt.com/business-hub Persona KYC (domain oddbranch.xyz already verified!).",
         priority: "P0",
         defaultStatus: "in_progress",
       },
@@ -195,11 +195,11 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-aeo-week1-profiles",
-        title: "Claim Crunchbase, Trustpilot, GoodFirms & StackShare (+ GitHub Org README)",
-        note: "Verify with hello@oddbranch.xyz + exact 1-sentence Yogyakarta canonical bio, add .github/profile/README.md to github.com/oddbranch, then pass live URLs to Dev Agent for Organization.sameAs.",
+        title: "Fix Person.sameAs GitHub bug + claim Crunchbase, Trustpilot, GoodFirms, StackShare & SourceBottle",
+        note: "1) Dev fix on oddbranch.xyz layout.tsx: separate Person.sameAs (github.com/Nathasan1410) from Organization.sameAs (github.com/oddbranch) to disambiguate Nathanael from BINUS ICPC namesake. 2) Claim Crunchbase, Trustpilot, GoodFirms, StackShare (dofollow) & SourceBottle ($0 AU/NZ journalist quotes) + add .github/profile/README.md.",
         priority: "P1",
         defaultStatus: "not_started",
-        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom websites and online booking systems for service businesses — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org README** (already claimed \`github.com/oddbranch\` → add \`.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Design & Booking Systems)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)`,
+        briefMd: `### Copy-Paste Canonical Bio\n\`Oddbranch (https://oddbranch.xyz) is an independent web studio founded by Nathanael Santoso in Yogyakarta, Indonesia (GMT+7), building fast custom websites and online booking systems for service businesses — and the maker of TweetCleaner (v2.6.1) and Swara.\`\n### Live Schema Fix (\`oddbranch.xyz\` \`src/app/layout.tsx\`)\n- \`Person (#founder).sameAs\` → use \`https://github.com/Nathasan1410\` (do NOT repeat \`https://github.com/oddbranch\`, which belongs strictly on \`Organization (#organization).sameAs\`).\n### Profiles (Week 1)\n- **Crunchbase Org** (attach TweetCleaner under Products)\n- **GitHub Org README** (already claimed \`github.com/oddbranch\` → add \`.github/profile/README.md\`)\n- **Trustpilot Business** (\`oddbranch.xyz\`)\n- **GoodFirms.co** (Web Design & Booking Systems)\n- **StackShare** (claim via \`hello@oddbranch.xyz\` for dofollow link)\n- **SourceBottle** (free AU/NZ journalist query alerts for Tier-1 earned media mentions)`,
       },
       {
         id: "todo-aeo-4-articles",

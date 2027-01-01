@@ -131,8 +131,8 @@ export const TODO_SECTIONS: Section[] = [
       },
       {
         id: "todo-tc-gumroad-payout",
-        title: "Confirm TweetCleaner Gumroad payouts → Bank Jago IDR",
-        note: "First $19.99 Taiwan sale ($16.61 net) + PPP/PayPal/Stripe KYC done; verify Gumroad payout routing directly to Bank Jago IDR for minimal FX loss.",
+        title: "Confirm TweetCleaner Gumroad payouts → Bank Jago IDR + enable 24h Abandoned Cart flow",
+        note: "First $19.99 Taiwan sale ($16.61 net) + PPP/PayPal/Stripe KYC done; verify Gumroad payout routing directly to Bank Jago IDR and turn on Gumroad's native 24h Abandoned Cart workflow ($0, no discount below $19.99; NEVER offer discounts in exchange for 5-star CWS reviews per CWS policy & FTC 16 CFR § 465.4).",
         priority: "P1",
         defaultStatus: "not_started",
       },

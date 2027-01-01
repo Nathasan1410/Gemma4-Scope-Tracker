@@ -2,6 +2,17 @@
 
 This file tracks changes to the Oddbranch Board roadmap, personal To-Do list, and tracker behavior over time.
 
+## 2027-01-01 Batch 2 IG Reels Sync (17 Unique Links Transcribed via InstaBox & Validated Across 163 Sources)
+
+### Added
+
+- Synced **Batch 2: 17 Instagram Reels & Posts** into the live **Knowledge** tab (`Reels & X Validations` + `Module 11 / KB-11` in `oddbranch_master_knowledge_board.md`), including the pinned synthesis `oddbranch_17_ig_reels_batch2_transcripts_and_validated_knowledge.md`, verbatim InstaBox VPS transcripts (`scratch/reels_batch2/raw_17_ig_reels_batch2_transcripts.md`), and 4 empirical Helium validation dossiers (`scratch/reels_batch2/01..04_*.md` totaling **163 verified canonical 2024–2026 sources**).
+
+### Changed
+
+- Updated `scripts/build-knowledge-index.mjs` to auto-convert `scratch/reels_batch2/transcripts_batch2.json` into `raw_17_ig_reels_batch2_transcripts.md` and pin the Batch 2 master synthesis.
+- Updated `todo-tc-gumroad-payout` to enable Gumroad's free built-in **24-hour Abandoned Cart workflow** while codifying the strict CWS & FTC `16 CFR § 465.4` ban against review-conditioned Gumroad discounts.
+
 ## 2027-01-01 406-Source Agency SEO, Entity, Paid Ads & Backlink Validation Sync
 
 ### Added

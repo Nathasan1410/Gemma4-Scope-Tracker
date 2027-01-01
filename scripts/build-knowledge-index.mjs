@@ -21,6 +21,7 @@ const CATEGORY_ORDER = [
 const PINNED_SLUGS = new Set([
   "oddbranch_master_knowledge_board",
   "oddbranch_fb_thread_406_source_master_validation",
+  "oddbranch_17_ig_reels_batch2_transcripts_and_validated_knowledge",
   "oddbranch_19_links_transcripts_and_validated_knowledge",
   "oddbranch_top8_ad_leaker_prebuild_pack",
   "oddbranch_locked_zero_budget_direction",
@@ -56,9 +57,12 @@ function classifyDoc(rel) {
   }
   if (
     r.includes("19_links_transcripts") ||
+    r.includes("17_ig_reels_batch2") ||
     r.startsWith("scratch/reels_batch/") ||
+    r.startsWith("scratch/reels_batch2/") ||
     r.includes("reels_strategy") ||
-    r.includes("raw_14_ig_reels_transcripts")
+    r.includes("raw_14_ig_reels_transcripts") ||
+    r.includes("raw_17_ig_reels_batch2_transcripts")
   ) {
     return "Reels & X Validations";
   }
@@ -229,6 +233,48 @@ function syncFromSource(sourceDir) {
     const outPath = path.join(PUBLIC_KNOWLEDGE_DIR, "scratch", "reels_batch", "raw_14_ig_reels_transcripts.md");
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     fs.writeFileSync(outPath, lines.join("\n"), "utf8");
+  }
+
+  // Convert Batch 2 IG transcripts JSON into a clean readable Markdown file
+  const transcriptsBatch2Json = path.join(sourceDir, "scratch", "reels_batch2", "transcripts_batch2.json");
+  if (fs.existsSync(transcriptsBatch2Json)) {
+    const buf2 = fs.readFileSync(transcriptsBatch2Json);
+    const jsonText2 =
+      buf2[0] === 0xff && buf2[1] === 0xfe
+        ? buf2.slice(2).toString("utf16le")
+        : buf2.toString("utf8").replace(/^\uFEFF/, "");
+    const parsed2 = JSON.parse(jsonText2);
+    const items2 = parsed2.items ?? [];
+    const lines2 = [
+      "# Raw Verbatim Transcripts — Batch 2: 17 Unique Instagram Reels & Posts (InstaBox VPS)",
+      "",
+      "> Transcribed on 2027-01-01 via InstaBox VPS (`insta-try`, `yt-dlp` + `ffmpeg` + `faster-whisper`) with zero local CPU/Whisper usage (`insta-try` suspended immediately after). Note: `ulysses.happymouths.ai/reel/DgJZB-ayBuB/` was submitted twice in the 18-link list, yielding 17 unique URLs.",
+      "",
+    ];
+    for (const it of items2) {
+      lines2.push(`## ${String(it.idx).padStart(2, "0")}. @${it.handle}`);
+      lines2.push(`- **URL:** ${it.url}`);
+      lines2.push(`- **Status:** \`${it.status}\` | **Duration:** ${it.duration ? `${it.duration}s` : "N/A"} | **Lang:** \`${it.lang || "N/A"}\` | **Likes:** ${it.likes ?? "N/A"} | **Upload Date:** ${it.upload_date ?? "N/A"}`);
+      lines2.push("");
+      if (it.caption) {
+        lines2.push("### Caption / Description");
+        lines2.push(it.caption);
+        lines2.push("");
+      }
+      if (it.transcript) {
+        lines2.push("### Verbatim Audio Transcript");
+        lines2.push(it.transcript);
+        lines2.push("");
+      }
+      lines2.push("---");
+      lines2.push("");
+    }
+    const localBrainMd = path.join(sourceDir, "scratch", "reels_batch2", "raw_17_ig_reels_batch2_transcripts.md");
+    fs.mkdirSync(path.dirname(localBrainMd), { recursive: true });
+    fs.writeFileSync(localBrainMd, lines2.join("\n"), "utf8");
+    const outPath2 = path.join(PUBLIC_KNOWLEDGE_DIR, "scratch", "reels_batch2", "raw_17_ig_reels_batch2_transcripts.md");
+    fs.mkdirSync(path.dirname(outPath2), { recursive: true });
+    fs.writeFileSync(outPath2, lines2.join("\n"), "utf8");
   }
 }
 
